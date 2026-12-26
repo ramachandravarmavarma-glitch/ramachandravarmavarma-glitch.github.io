@@ -166,7 +166,7 @@ export function Hero({ onDownloadResumeClick }) {
                   alt={profile.photo.alt}
                   className="h-full w-full object-cover object-top"
                 />
-                <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#050811]/90 via-[#050811]/40 to-transparent p-4">
+                <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#050811] via-[#050811]/75 to-transparent px-4 pb-4 pt-12">
                   <div className="flex items-center justify-between gap-2">
                     <div>
                       <p className="font-display text-sm font-semibold text-white">
