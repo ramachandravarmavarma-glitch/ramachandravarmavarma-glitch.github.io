@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1200" y2="630" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#050811" />
+      <stop offset="55%" stop-color="#0b1228" />
+      <stop offset="100%" stop-color="#141030" />
+    </linearGradient>
+    <linearGradient id="acc" x1="90" y1="180" x2="860" y2="450" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38bdf8" />
+      <stop offset="50%" stop-color="#60a5fa" />
+      <stop offset="100%" stop-color="#a855f7" />
+    </linearGradient>
+    <radialGradient id="glow1" cx="18%" cy="20%" r="40%">
+      <stop offset="0%" stop-color="#2563eb" stop-opacity="0.35" />
+      <stop offset="100%" stop-color="#050811" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="glow2" cx="85%" cy="80%" r="40%">
+      <stop offset="0%" stop-color="#8b5cf6" stop-opacity="0.35" />
+      <stop offset="100%" stop-color="#050811" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)" />
+  <rect width="1200" height="630" fill="url(#glow1)" />
+  <rect width="1200" height="630" fill="url(#glow2)" />
+  <rect x="64" y="64" width="1072" height="502" rx="32" fill="#0b1226" fill-opacity="0.58" stroke="#38bdf8" stroke-opacity="0.22" />
+  <rect x="112" y="138" width="265" height="38" rx="19" fill="#0f1b38" stroke="#38bdf8" stroke-opacity="0.4" />
+  <text x="244" y="162" text-anchor="middle" fill="#7dd3fc" font-family="JetBrains Mono, monospace" font-size="14" letter-spacing="1.2">B.TECH CSE (AI &amp; ML) · 2028</text>
+  <text x="112" y="266" fill="#f8fafc" font-family="Space Grotesk, Inter, sans-serif" font-size="72" font-weight="700">Rama Chandra Varma</text>
+  <text x="112" y="330" fill="url(#acc)" font-family="Inter, sans-serif" font-size="30" font-weight="600">AI &amp; ML Engineering Student | Python Developer | Aspiring Software Engineer</text>
+  <text x="112" y="405" fill="#94a3b8" font-family="Inter, sans-serif" font-size="23">Sandip University · CGPA 8.7 · Python, Flask, Scikit-learn, Web &amp; CV Projects</text>
+  <text x="112" y="492" fill="#64748b" font-family="JetBrains Mono, monospace" font-size="18">github.com/ramachandravarmavarma-glitch</text>
+</svg>
