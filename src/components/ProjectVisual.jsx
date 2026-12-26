@@ -39,19 +39,37 @@ const MOTIF_ICON = {
  */
 export function ProjectVisual({ project, heightClass = 'h-48', showCaptionBadge = true }) {
   if (project.image) {
+    const isReal = Boolean(project.imageIsRealScreenshot);
+    const badgeLabel = isReal
+      ? 'Real Screenshot'
+      : project.sourceStatus === 'planned'
+        ? 'Concept Art'
+        : 'Showcase Art';
+
     return (
       <div className={`relative w-full ${heightClass} overflow-hidden bg-[#060b18]`}>
         <img
           src={project.image}
-          alt={`${project.title} application screenshot`}
+          alt={isReal ? `${project.title} application screenshot` : `${project.title} visual illustration`}
           loading="lazy"
-          className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
+          className={`h-full w-full object-cover ${isReal ? 'object-top' : 'object-center'} transition-transform duration-700 ease-out group-hover:scale-110`}
         />
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#050811]/75 via-transparent to-transparent" />
-        {showCaptionBadge && project.imageIsRealScreenshot ? (
-          <span className="absolute bottom-3 left-3 inline-flex items-center gap-1.5 rounded-full border border-sky-400/40 bg-[#050811]/80 px-2.5 py-1 font-mono text-[10px] font-medium uppercase tracking-wider text-sky-300 backdrop-blur-md">
-            <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
-            Real Screenshot
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#050811]/85 via-[#050811]/15 to-transparent" />
+        {/* Subtle shimmer sweep on hover */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/10 to-transparent transition-transform duration-1000 ease-out group-hover:translate-x-full"
+        />
+        {showCaptionBadge ? (
+          <span
+            className={`absolute bottom-3 left-3 inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 font-mono text-[10px] font-medium uppercase tracking-wider backdrop-blur-md ${
+              isReal
+                ? 'border-emerald-400/40 bg-[#050811]/80 text-emerald-300'
+                : 'border-sky-400/35 bg-[#050811]/75 text-sky-200'
+            }`}
+          >
+            <span className={`h-1.5 w-1.5 rounded-full ${isReal ? 'bg-emerald-400' : 'bg-sky-400'}`} />
+            {badgeLabel}
           </span>
         ) : null}
       </div>

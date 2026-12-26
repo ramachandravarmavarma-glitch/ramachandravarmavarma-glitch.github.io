@@ -52,7 +52,7 @@ export function Resume({ triggerFeedback }) {
     <section id="resume" className="relative overflow-x-clip py-20 sm:py-28">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <SectionHeading
-          index="06"
+          index="07"
           eyebrow="Resume"
           title="Download my"
           highlight="curriculum vitae"

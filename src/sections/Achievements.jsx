@@ -16,7 +16,7 @@ export function Achievements() {
     <section id="achievements" className="relative overflow-x-clip py-20 sm:py-28">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <SectionHeading
-          index="05"
+          index="06"
           eyebrow="Achievements & Hackathons"
           title="Verified milestones &"
           highlight="room to grow"

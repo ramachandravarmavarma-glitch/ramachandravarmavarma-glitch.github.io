@@ -9,6 +9,7 @@ export const navLinks = [
   { id: 'about', label: 'About' },
   { id: 'skills', label: 'Skills' },
   { id: 'projects', label: 'Projects' },
+  { id: 'demos', label: 'Demos' },
   { id: 'education', label: 'Education' },
   { id: 'achievements', label: 'Achievements' },
   { id: 'resume', label: 'Resume' },

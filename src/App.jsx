@@ -6,12 +6,14 @@ import { CustomCursor } from './components/CustomCursor';
 import { LoadingScreen } from './components/LoadingScreen';
 import { ScrollProgress } from './components/ScrollProgress';
 import { BackToTop } from './components/BackToTop';
+import { ParticleBackdrop } from './components/ParticleBackdrop';
 import { ProjectModal } from './components/ProjectModal';
 import { NotFoundPage } from './components/NotFoundPage';
 import { Hero } from './sections/Hero';
 import { About } from './sections/About';
 import { Skills } from './sections/Skills';
 import { Projects } from './sections/Projects';
+import { LiveDemos } from './sections/LiveDemos';
 import { Education } from './sections/Education';
 import { Achievements } from './sections/Achievements';
 import { Resume } from './sections/Resume';
@@ -36,11 +38,10 @@ export default function App() {
   const activeId = useScrollSpy(sectionIds);
 
   const [loading, setLoading] = useState(!reducedMotion);
-  const [selectedProject, setSelectedProject] = useState(null);
+  const [modalState, setModalState] = useState({ project: null, tab: 'overview' });
   const [showNotFound, setShowNotFound] = useState(isUnknownRoute);
   const [resumeTrigger, setResumeTrigger] = useState(0);
 
-  // Fast initial loader (skipped immediately for reduced motion users).
   useEffect(() => {
     if (reducedMotion) {
       setLoading(false);
@@ -50,7 +51,6 @@ export default function App() {
     return () => clearTimeout(timer);
   }, [reducedMotion]);
 
-  // Listen to browser navigation changes for custom 404 support.
   useEffect(() => {
     const syncRoute = () => setShowNotFound(isUnknownRoute());
     window.addEventListener('popstate', syncRoute);
@@ -91,9 +91,12 @@ export default function App() {
     }
   };
 
+  const handleSelectProject = (project, tab = 'overview') => {
+    setModalState({ project, tab });
+  };
+
   return (
     <MotionConfig reducedMotion="user">
-      {/* Keyboard skip link for screen readers & power users */}
       <a
         href="#main-content"
         className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[120] focus:rounded-xl focus:bg-blue-600 focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
@@ -101,6 +104,7 @@ export default function App() {
         Skip to main content
       </a>
 
+      <ParticleBackdrop theme={theme} />
       <LoadingScreen isVisible={loading} />
       <CustomCursor />
       <ScrollProgress />
@@ -119,7 +123,8 @@ export default function App() {
           <Hero onDownloadResumeClick={handleHeroResumeClick} />
           <About />
           <Skills />
-          <Projects onSelectProject={setSelectedProject} />
+          <Projects onSelectProject={handleSelectProject} />
+          <LiveDemos onSelectProject={handleSelectProject} />
           <Education />
           <Achievements />
           <Resume triggerFeedback={resumeTrigger} />
@@ -131,8 +136,9 @@ export default function App() {
       <BackToTop />
 
       <ProjectModal
-        project={selectedProject}
-        onClose={() => setSelectedProject(null)}
+        project={modalState.project}
+        initialTab={modalState.tab}
+        onClose={() => setModalState({ project: null, tab: 'overview' })}
       />
     </MotionConfig>
   );

@@ -1,4 +1,5 @@
-import { motion } from 'framer-motion';
+import { useRef } from 'react';
+import { motion, useScroll, useTransform } from 'framer-motion';
 import {
   ArrowDownRight,
   Download,
@@ -14,31 +15,44 @@ import {
 import { profile } from '../data/profile';
 import { projects } from '../data/projects';
 import { TypingText } from '../components/TypingText';
+import { AnimatedCounter } from '../components/AnimatedCounter';
+import { MagneticWrap } from '../components/MagneticWrap';
+import { TiltCard } from '../components/TiltCard';
 
 /**
- * Hero section with asymmetric editorial layout, typing text, CTAs, and
- * futuristic profile placeholder frame.
+ * Hero section with asymmetric editorial layout, scroll-linked parallax portrait,
+ * magnetic CTAs, animated counters, and typing role text.
  */
 export function Hero({ onDownloadResumeClick }) {
+  const sectionRef = useRef(null);
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ['start start', 'end start'],
+  });
+  const cardParallaxY = useTransform(scrollYProgress, [0, 1], [0, 56]);
+  const orbParallaxY = useTransform(scrollYProgress, [0, 1], [0, -45]);
   const localProjectCount = projects.filter((p) => p.sourceStatus === 'desktop').length;
 
   return (
     <section
+      ref={sectionRef}
       id="home"
       aria-label="Introduction"
       className="relative min-h-screen flex items-center pt-28 pb-16 sm:pt-32 sm:pb-24 overflow-hidden"
     >
-      {/* Subtle architectural grid & ambient glow orbs */}
+      {/* Subtle architectural grid & ambient parallax glow orbs */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 bg-mesh-grid [mask-image:radial-gradient(ellipse_at_center,black_45%,transparent_85%)]"
       />
-      <div
+      <motion.div
         aria-hidden="true"
+        style={{ y: orbParallaxY }}
         className="pointer-events-none absolute -left-24 top-20 h-72 w-72 rounded-full bg-sky-500/20 blur-[110px] animate-pulse-slow"
       />
-      <div
+      <motion.div
         aria-hidden="true"
+        style={{ y: cardParallaxY }}
         className="pointer-events-none absolute -right-24 bottom-12 h-80 w-80 rounded-full bg-purple-600/20 blur-[120px] animate-pulse-slow"
       />
 
@@ -77,30 +91,36 @@ export function Hero({ onDownloadResumeClick }) {
             {profile.heroIntro}
           </p>
 
-          {/* Primary action buttons */}
+          {/* Primary action buttons with magnetic pull */}
           <div className="mt-8 flex flex-wrap items-center gap-3.5">
-            <a
-              href="#projects"
-              className="btn-primary inline-flex items-center gap-2 rounded-xl px-6 py-3 text-sm font-semibold"
-            >
-              View My Projects
-              <ArrowDownRight className="h-4 w-4" />
-            </a>
-            <button
-              type="button"
-              onClick={onDownloadResumeClick}
-              className="btn-ghost inline-flex items-center gap-2 rounded-xl px-6 py-3 text-sm font-semibold"
-            >
-              <Download className="h-4 w-4 text-accent-blue" />
-              Download Resume
-            </button>
-            <a
-              href="#contact"
-              className="btn-ghost inline-flex items-center gap-2 rounded-xl px-6 py-3 text-sm font-semibold"
-            >
-              <Mail className="h-4 w-4 text-accent-purple" />
-              Contact Me
-            </a>
+            <MagneticWrap>
+              <a
+                href="#projects"
+                className="btn-primary inline-flex items-center gap-2 rounded-xl px-6 py-3 text-sm font-semibold"
+              >
+                View My Projects
+                <ArrowDownRight className="h-4 w-4" />
+              </a>
+            </MagneticWrap>
+            <MagneticWrap strength={0.14}>
+              <button
+                type="button"
+                onClick={onDownloadResumeClick}
+                className="btn-ghost inline-flex items-center gap-2 rounded-xl px-6 py-3 text-sm font-semibold"
+              >
+                <Download className="h-4 w-4 text-accent-blue" />
+                Download Resume
+              </button>
+            </MagneticWrap>
+            <MagneticWrap strength={0.14}>
+              <a
+                href="#demos"
+                className="btn-ghost inline-flex items-center gap-2 rounded-xl px-6 py-3 text-sm font-semibold"
+              >
+                <Sparkles className="h-4 w-4 text-accent-purple" />
+                Try Live Demos
+              </a>
+            </MagneticWrap>
           </div>
 
           {/* Social icon row */}
@@ -145,21 +165,25 @@ export function Hero({ onDownloadResumeClick }) {
           </div>
         </motion.div>
 
-        {/* Right column — Futuristic photo placeholder & verified quick metrics */}
+        {/* Right column — Futuristic portrait frame with scroll parallax & 3D tilt */}
         <motion.div
+          style={{ y: cardParallaxY }}
           initial={{ opacity: 0, scale: 0.94, y: 20 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
           className="lg:col-span-5 min-w-0"
         >
           <div className="relative mx-auto max-w-md">
-            {/* Soft aura ring */}
-            <div
+            {/* Soft rotating aurora aura ring */}
+            <motion.div
               aria-hidden="true"
-              className="absolute -inset-2 rounded-[2rem] bg-gradient-to-tr from-sky-500/30 via-blue-500/10 to-purple-600/30 blur-2xl opacity-75"
+              animate={{ rotate: 360 }}
+              transition={{ repeat: Infinity, duration: 28, ease: 'linear' }}
+              className="absolute -inset-3 rounded-[2.2rem] bg-gradient-to-tr from-sky-500/35 via-transparent to-purple-600/35 blur-2xl opacity-75"
             />
 
-            <div className="glass-card relative overflow-hidden rounded-[2rem] p-5 sm:p-6">
+            <TiltCard maxTilt={5} className="rounded-[2rem]">
+              <div className="glass-card relative overflow-hidden rounded-[2rem] p-5 sm:p-6">
               <div className="relative overflow-hidden rounded-2xl border border-line bg-[#070d1f] aspect-square">
                 <img
                   src={profile.photo.src}
@@ -191,25 +215,32 @@ export function Hero({ onDownloadResumeClick }) {
                 </p>
               ) : null}
 
-              {/* Verified profile stats */}
+              {/* Verified profile stats with animated counters */}
               <div className="mt-4 grid grid-cols-3 gap-2.5">
                 <div className="rounded-xl border border-line bg-surface-elevated p-3 text-center">
                   <GraduationCap className="mx-auto h-4 w-4 text-accent-blue mb-1" />
-                  <p className="font-display text-lg font-bold text-ink">{profile.cgpa}</p>
+                  <p className="font-display text-lg font-bold text-ink">
+                    <AnimatedCounter value={Number(profile.cgpa)} decimals={1} durationMs={900} />
+                  </p>
                   <p className="font-mono text-[10px] uppercase tracking-wider text-subtle">CGPA</p>
                 </div>
                 <div className="rounded-xl border border-line bg-surface-elevated p-3 text-center">
                   <FolderGit2 className="mx-auto h-4 w-4 text-accent-purple mb-1" />
-                  <p className="font-display text-lg font-bold text-ink">{localProjectCount}</p>
+                  <p className="font-display text-lg font-bold text-ink">
+                    <AnimatedCounter value={localProjectCount} durationMs={950} />
+                  </p>
                   <p className="font-mono text-[10px] uppercase tracking-wider text-subtle">Local Apps</p>
                 </div>
                 <div className="rounded-xl border border-line bg-surface-elevated p-3 text-center">
                   <Award className="mx-auto h-4 w-4 text-accent-cyan mb-1" />
-                  <p className="font-display text-lg font-bold text-ink">{profile.graduationYear}</p>
+                  <p className="font-display text-lg font-bold text-ink">
+                    <AnimatedCounter value={Number(profile.graduationYear)} durationMs={1100} />
+                  </p>
                   <p className="font-mono text-[10px] uppercase tracking-wider text-subtle">Class Of</p>
                 </div>
               </div>
-            </div>
+              </div>
+            </TiltCard>
           </div>
         </motion.div>
       </div>

@@ -1,7 +1,8 @@
 import { useMemo, useState } from 'react';
-import { motion } from 'framer-motion';
-import { FolderGit2, Search, Sparkles, X } from 'lucide-react';
+import { AnimatePresence, motion } from 'framer-motion';
+import { FolderGit2, Play, Search, Sparkles, X } from 'lucide-react';
 import { projectCategories, projects } from '../data/projects';
+import { DEMO_PROJECT_IDS } from '../components/demos/DemoRegistry';
 import { ProjectCard } from '../components/ProjectCard';
 import { SectionHeading } from '../components/SectionHeading';
 
@@ -76,6 +77,13 @@ export function Projects({ onSelectProject }) {
               <span className="h-2 w-2 rounded-full bg-emerald-400" />
               {repoCount} Verified Repos
             </span>
+            <a
+              href="#demos"
+              className="inline-flex items-center gap-1.5 rounded-full border border-accent-cyan/40 bg-accent-cyan/10 px-3.5 py-1.5 font-mono text-xs text-accent-cyan hover:bg-accent-cyan/20 transition-colors"
+            >
+              <Play className="h-3 w-3" />
+              {DEMO_PROJECT_IDS.length} Live Demos
+            </a>
             <span className="inline-flex items-center gap-1.5 rounded-full border border-line bg-surface px-3.5 py-1.5 font-mono text-xs text-amber-400">
               {pendingCount} Source Pending
             </span>
@@ -181,18 +189,20 @@ export function Projects({ onSelectProject }) {
           ) : null}
         </div>
 
-        {/* Project Grid */}
+        {/* Project Grid with smooth animated layout transitions */}
         {filteredProjects.length > 0 ? (
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {filteredProjects.map((project, index) => (
-              <ProjectCard
-                key={project.id}
-                project={project}
-                index={index}
-                onOpen={onSelectProject}
-              />
-            ))}
-          </div>
+          <motion.div layout className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            <AnimatePresence mode="popLayout">
+              {filteredProjects.map((project, index) => (
+                <ProjectCard
+                  key={project.id}
+                  project={project}
+                  index={index}
+                  onOpen={onSelectProject}
+                />
+              ))}
+            </AnimatePresence>
+          </motion.div>
         ) : (
           <div className="glass-card rounded-3xl p-12 text-center">
             <p className="font-display text-lg font-bold text-ink">

@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" fill="none">
+  <defs>
+    <radialGradient id="dome" cx="50%" cy="48%" r="45%">
+      <stop offset="0%" stop-color="#22d3ee" stop-opacity="0.34" />
+      <stop offset="65%" stop-color="#6366f1" stop-opacity="0.16" />
+      <stop offset="100%" stop-color="#060b1a" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="island" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1e293b" />
+      <stop offset="50%" stop-color="#0f172a" />
+      <stop offset="100%" stop-color="#1e1b4b" />
+    </linearGradient>
+    <linearGradient id="ring" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#22d3ee" />
+      <stop offset="100%" stop-color="#a855f7" />
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="720" fill="#060b1a" />
+  <rect width="1280" height="720" fill="url(#dome)" />
+  <!-- Ocean perspective grid ellipses -->
+  <ellipse cx="640" cy="495" rx="540" ry="118" stroke="#38bdf8" stroke-opacity="0.14" stroke-width="1.5" />
+  <ellipse cx="640" cy="495" rx="410" ry="86" stroke="#38bdf8" stroke-opacity="0.22" stroke-width="1.5" />
+  <!-- Low-poly floating island -->
+  <polygon points="330,455 510,360 660,315 835,380 950,455 770,515 470,520" fill="url(#island)" stroke="#38bdf8" stroke-opacity="0.45" stroke-width="2" />
+  <polygon points="510,360 660,315 680,425 470,455" fill="#172554" fill-opacity="0.7" />
+  <polygon points="660,315 835,380 790,460 680,425" fill="#312e81" fill-opacity="0.65" />
+  <!-- Low-poly peak -->
+  <polygon points="565,365 650,220 725,355 640,395" fill="#1e1b4b" stroke="#60a5fa" stroke-opacity="0.6" stroke-width="1.6" />
+  <polygon points="650,220 725,355 640,395" fill="#4c1d95" fill-opacity="0.42" />
+  <!-- Glowing blue safe-zone energy dome -->
+  <ellipse cx="640" cy="455" rx="345" ry="70" stroke="url(#ring)" stroke-width="3" opacity="0.88" />
+  <path d="M295 455 A345 345 0 0 1 985 455" stroke="url(#ring)" stroke-width="2.5" fill="#0ea5e9" fill-opacity="0.06" />
+  <path d="M360 455 A280 280 0 0 1 920 455" stroke="#a855f7" stroke-width="1.2" stroke-dasharray="10 10" opacity="0.5" fill="none" />
+  <!-- Subtle reticle -->
+  <circle cx="640" cy="340" r="36" stroke="#22d3ee" stroke-opacity="0.55" stroke-width="1.6" />
+  <line x1="640" y1="286" x2="640" y2="314" stroke="#22d3ee" stroke-width="1.6" />
+  <line x1="640" y1="366" x2="640" y2="394" stroke="#22d3ee" stroke-width="1.6" />
+  <line x1="586" y1="340" x2="614" y2="340" stroke="#22d3ee" stroke-width="1.6" />
+  <line x1="666" y1="340" x2="694" y2="340" stroke="#22d3ee" stroke-width="1.6" />
+</svg>

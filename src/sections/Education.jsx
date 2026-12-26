@@ -11,7 +11,7 @@ export function Education() {
     <section id="education" className="relative overflow-x-clip py-20 sm:py-28">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <SectionHeading
-          index="04"
+          index="05"
           eyebrow="Education"
           title="Academic"
           highlight="foundation"

@@ -147,7 +147,7 @@ export function Contact() {
     <section id="contact" className="relative overflow-x-clip py-20 sm:py-28">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <SectionHeading
-          index="07"
+          index="08"
           eyebrow="Contact"
           title="Let's build something"
           highlight="together"
