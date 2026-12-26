@@ -56,7 +56,7 @@ export function TelecomFSPLDemo() {
             }}
             className={`rounded-xl px-2.5 py-1.5 font-mono text-[11px] font-medium transition-colors ${
               freqMHz === preset.freqMHz
-                ? 'bg-gradient-to-r from-blue-600 to-purple-600 text-white'
+                ? 'bg-gradient-to-r from-emerald-600 to-amber-600 text-white'
                 : 'border border-line bg-surface text-muted hover:text-ink'
             }`}
           >
@@ -117,9 +117,9 @@ export function TelecomFSPLDemo() {
         <svg viewBox="0 0 420 116" className="w-full h-28" role="img" aria-label="Attenuated radio signal envelope">
           <defs>
             <linearGradient id="waveGrad" x1="0" y1="0" x2="1" y2="0">
-              <stop offset="0%" stopColor="#22d3ee" />
-              <stop offset="50%" stopColor="#3b82f6" />
-              <stop offset="100%" stopColor="#a78bfa" />
+              <stop offset="0%" stopColor="#10b981" />
+              <stop offset="50%" stopColor="#2dd4bf" />
+              <stop offset="100%" stopColor="#f59e0b" />
             </linearGradient>
           </defs>
           <line x1="0" y1="58" x2="420" y2="58" stroke="rgba(148,163,184,0.18)" strokeDasharray="4 4" />

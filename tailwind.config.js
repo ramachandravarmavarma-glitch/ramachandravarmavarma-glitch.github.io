@@ -5,9 +5,9 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        display: ['"Space Grotesk"', 'Inter', 'system-ui', 'sans-serif'],
-        sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
-        mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+        display: ['"Syne"', '"DM Sans"', 'system-ui', 'sans-serif'],
+        sans: ['"DM Sans"', 'system-ui', '-apple-system', 'sans-serif'],
+        mono: ['"IBM Plex Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
       },
       colors: {
         canvas: 'var(--bg-canvas)',
@@ -17,30 +17,28 @@ export default {
         muted: 'var(--text-secondary)',
         subtle: 'var(--text-muted)',
         line: 'var(--border-color)',
+        // Semantic tokens mapped to the Carbon · Emerald · Amber identity
         accent: {
-          blue: 'rgb(var(--accent-blue-rgb) / <alpha-value>)',
-          cyan: 'rgb(var(--accent-cyan-rgb) / <alpha-value>)',
-          purple: 'rgb(var(--accent-purple-rgb) / <alpha-value>)',
+          blue: 'rgb(var(--accent-primary-rgb) / <alpha-value>)',
+          cyan: 'rgb(var(--accent-teal-rgb) / <alpha-value>)',
+          purple: 'rgb(var(--accent-secondary-rgb) / <alpha-value>)',
+          emerald: 'rgb(var(--accent-primary-rgb) / <alpha-value>)',
+          amber: 'rgb(var(--accent-secondary-rgb) / <alpha-value>)',
         },
       },
       boxShadow: {
-        glow: '0 0 40px -10px rgba(56, 189, 248, 0.35)',
-        'glow-purple': '0 0 48px -12px rgba(139, 92, 246, 0.35)',
-        glass: '0 12px 40px -16px rgba(2, 6, 23, 0.55)',
+        glow: '0 0 42px -12px rgba(16, 185, 129, 0.38)',
+        'glow-purple': '0 0 44px -12px rgba(245, 158, 11, 0.35)',
+        glass: '0 16px 46px -20px rgba(0, 0, 0, 0.65)',
       },
       animation: {
         'pulse-slow': 'pulse 6s cubic-bezier(0.4, 0, 0.6, 1) infinite',
         float: 'float 7s ease-in-out infinite',
-        gradient: 'gradientShift 8s ease infinite',
       },
       keyframes: {
         float: {
           '0%, 100%': { transform: 'translateY(0px)' },
           '50%': { transform: 'translateY(-8px)' },
-        },
-        gradientShift: {
-          '0%, 100%': { backgroundPosition: '0% 50%' },
-          '50%': { backgroundPosition: '100% 50%' },
         },
       },
     },

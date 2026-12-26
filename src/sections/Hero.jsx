@@ -48,12 +48,12 @@ export function Hero({ onDownloadResumeClick }) {
       <motion.div
         aria-hidden="true"
         style={{ y: orbParallaxY }}
-        className="pointer-events-none absolute -left-24 top-20 h-72 w-72 rounded-full bg-sky-500/20 blur-[110px] animate-pulse-slow"
+        className="pointer-events-none absolute -left-24 top-20 h-72 w-72 rounded-full bg-emerald-500/18 blur-[110px] animate-pulse-slow"
       />
       <motion.div
         aria-hidden="true"
         style={{ y: cardParallaxY }}
-        className="pointer-events-none absolute -right-24 bottom-12 h-80 w-80 rounded-full bg-purple-600/20 blur-[120px] animate-pulse-slow"
+        className="pointer-events-none absolute -right-24 bottom-12 h-80 w-80 rounded-full bg-amber-500/16 blur-[120px] animate-pulse-slow"
       />
 
       <div className="relative mx-auto grid max-w-7xl gap-12 px-5 sm:px-8 lg:grid-cols-12 lg:items-center w-full">
@@ -179,7 +179,7 @@ export function Hero({ onDownloadResumeClick }) {
               aria-hidden="true"
               animate={{ rotate: 360 }}
               transition={{ repeat: Infinity, duration: 28, ease: 'linear' }}
-              className="absolute -inset-3 rounded-[2.2rem] bg-gradient-to-tr from-sky-500/35 via-transparent to-purple-600/35 blur-2xl opacity-75"
+              className="absolute -inset-3 rounded-[2.2rem] bg-gradient-to-tr from-emerald-500/35 via-transparent to-amber-500/32 blur-2xl opacity-75"
             />
 
             <TiltCard maxTilt={5} className="rounded-[2rem]">

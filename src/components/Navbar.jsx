@@ -61,7 +61,7 @@ export function Navbar({ activeId, theme, onToggleTheme, onNavigateHome }) {
           className="group flex items-center gap-2.5 focus-visible:outline-none"
           aria-label="Go to top — Rama Chandra Varma"
         >
-          <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-accent-blue/40 bg-gradient-to-br from-sky-500/20 to-purple-600/25 font-display text-sm font-bold text-ink shadow-glow transition-transform group-hover:scale-105">
+          <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-accent-emerald/40 bg-gradient-to-br from-emerald-500/20 to-amber-500/25 font-display text-sm font-extrabold text-ink shadow-glow transition-transform group-hover:scale-105">
             {profile.initials}
           </span>
           <span className="hidden sm:flex flex-col leading-tight">
@@ -91,7 +91,7 @@ export function Navbar({ activeId, theme, onToggleTheme, onNavigateHome }) {
                   <motion.span
                     layoutId="nav-active-pill"
                     transition={{ type: 'spring', stiffness: 420, damping: 34 }}
-                    className="absolute inset-0 -z-10 rounded-xl bg-gradient-to-r from-sky-500/20 to-purple-500/20 border border-accent-blue/35"
+                    className="absolute inset-0 -z-10 rounded-xl bg-gradient-to-r from-emerald-500/20 to-amber-500/20 border border-accent-emerald/40"
                   />
                 ) : null}
                 {link.label}
@@ -145,7 +145,7 @@ export function Navbar({ activeId, theme, onToggleTheme, onNavigateHome }) {
                     onClick={(e) => handleLinkClick(e, link.id)}
                     className={`rounded-xl px-3.5 py-2.5 text-sm font-medium transition-colors ${
                       active
-                        ? 'bg-gradient-to-r from-sky-500/20 to-purple-500/20 text-accent-blue border border-accent-blue/35'
+                        ? 'bg-gradient-to-r from-emerald-500/20 to-amber-500/20 text-accent-emerald border border-accent-emerald/40'
                         : 'text-muted hover:bg-surface hover:text-ink'
                     }`}
                   >

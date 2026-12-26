@@ -15,7 +15,7 @@ export function Footer({ onNavigate404 }) {
           {/* Brand summary */}
           <div className="md:col-span-5">
             <div className="flex items-center gap-2.5">
-              <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-accent-blue/40 bg-gradient-to-br from-sky-500/20 to-purple-600/25 font-display text-sm font-bold text-ink">
+              <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-accent-emerald/40 bg-gradient-to-br from-emerald-500/20 to-amber-500/25 font-display text-sm font-extrabold text-ink">
                 {profile.initials}
               </span>
               <div>

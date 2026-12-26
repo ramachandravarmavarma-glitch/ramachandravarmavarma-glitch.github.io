@@ -1,14 +1,15 @@
 import { useMemo, useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
-import { FolderGit2, Play, Search, Sparkles, X } from 'lucide-react';
+import { motion } from 'framer-motion';
+import { FolderGit2, Play, Search, Sparkles, Wand2, X } from 'lucide-react';
 import { projectCategories, projects } from '../data/projects';
 import { DEMO_PROJECT_IDS } from '../components/demos/DemoRegistry';
 import { ProjectCard } from '../components/ProjectCard';
 import { SectionHeading } from '../components/SectionHeading';
+import { CATEGORY_FX_META, CategoryFXStage } from '../components/CategoryFX';
 
 /**
- * Filterable, searchable showcase containing all Desktop-discovered projects
- * plus clearly marked placeholder entries from the user's project brief.
+ * Filterable, searchable showcase featuring unique per-category visual atmosphere
+ * and card motion effects across all 16 GitHub-linked builds + 3 planned entries.
  */
 export function Projects({ onSelectProject }) {
   const [selectedCategory, setSelectedCategory] = useState('All');
@@ -18,6 +19,7 @@ export function Projects({ onSelectProject }) {
   const localCount = projects.filter((p) => p.sourceStatus === 'desktop').length;
   const repoCount = projects.filter((p) => Boolean(p.githubUrl)).length;
   const pendingCount = projects.filter((p) => p.sourceStatus === 'planned').length;
+  const fxMeta = CATEGORY_FX_META[selectedCategory] || CATEGORY_FX_META.All;
 
   const categoryCounts = useMemo(() => {
     const counts = { All: projects.length };
@@ -58,28 +60,31 @@ export function Projects({ onSelectProject }) {
 
   return (
     <section id="projects" className="relative overflow-x-clip py-20 sm:py-28">
-      <div className="mx-auto max-w-7xl px-5 sm:px-8">
+      {/* Dynamic full-section visual FX layer that transforms per category */}
+      <CategoryFXStage category={selectedCategory} />
+
+      <div className="relative mx-auto max-w-7xl px-5 sm:px-8">
         <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 mb-10">
           <SectionHeading
             index="03"
             eyebrow="Projects"
-            title="Real builds from my"
-            highlight="Desktop & GitHub"
-            description="Every local project found in your Desktop and OneDrive archives is cataloged below, alongside 3 listed projects whose source files are pending."
+            title="All 16 local builds"
+            highlight="now on GitHub"
+            description="Click any category tab below to trigger a unique visual effect and card transition while browsing every project."
           />
 
           <div className="flex flex-wrap gap-2 lg:mb-12">
             <span className="inline-flex items-center gap-1.5 rounded-full border border-line bg-surface px-3.5 py-1.5 font-mono text-xs text-ink">
-              <FolderGit2 className="h-3.5 w-3.5 text-accent-blue" />
+              <FolderGit2 className="h-3.5 w-3.5 text-emerald-400" />
               {localCount} Local Found
             </span>
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-line bg-surface px-3.5 py-1.5 font-mono text-xs text-ink">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/35 bg-emerald-500/10 px-3.5 py-1.5 font-mono text-xs text-emerald-300">
               <span className="h-2 w-2 rounded-full bg-emerald-400" />
-              {repoCount} Verified Repos
+              {repoCount} GitHub Repos
             </span>
             <a
               href="#demos"
-              className="inline-flex items-center gap-1.5 rounded-full border border-accent-cyan/40 bg-accent-cyan/10 px-3.5 py-1.5 font-mono text-xs text-accent-cyan hover:bg-accent-cyan/20 transition-colors"
+              className="inline-flex items-center gap-1.5 rounded-full border border-amber-400/40 bg-amber-500/10 px-3.5 py-1.5 font-mono text-xs text-amber-300 hover:bg-amber-500/20 transition-colors"
             >
               <Play className="h-3 w-3" />
               {DEMO_PROJECT_IDS.length} Live Demos
@@ -90,7 +95,7 @@ export function Projects({ onSelectProject }) {
           </div>
         </div>
 
-        {/* Search + Featured toggle toolbar */}
+        {/* Search + Featured toggle + Category FX indicator */}
         <div className="glass-card rounded-2xl p-4 sm:p-5 mb-8 space-y-4">
           <div className="flex flex-col sm:flex-row gap-3">
             <div className="relative flex-1">
@@ -101,7 +106,7 @@ export function Projects({ onSelectProject }) {
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search by project name, Flask, Scikit-learn, YOLOv8, SQL..."
                 aria-label="Search projects"
-                className="w-full rounded-xl border border-line bg-surface-elevated pl-10 pr-10 py-2.5 text-sm text-ink placeholder:text-subtle focus:border-accent-blue focus:outline-none transition-colors"
+                className="w-full rounded-xl border border-line bg-surface-elevated pl-10 pr-10 py-2.5 text-sm text-ink placeholder:text-subtle focus:border-accent-emerald focus:outline-none transition-colors"
               />
               {searchQuery ? (
                 <button
@@ -121,11 +126,11 @@ export function Projects({ onSelectProject }) {
               aria-pressed={featuredOnly}
               className={`inline-flex shrink-0 items-center justify-center gap-2 rounded-xl border px-4 py-2.5 text-xs font-semibold transition-all ${
                 featuredOnly
-                  ? 'border-accent-purple/60 bg-accent-purple/20 text-ink shadow-glow-purple'
-                  : 'border-line bg-surface-elevated text-muted hover:border-accent-blue/50 hover:text-ink'
+                  ? 'border-amber-400/60 bg-amber-500/20 text-ink shadow-glow-purple'
+                  : 'border-line bg-surface-elevated text-muted hover:border-emerald-400/50 hover:text-ink'
               }`}
             >
-              <Sparkles className="h-3.5 w-3.5 text-accent-purple" />
+              <Sparkles className="h-3.5 w-3.5 text-amber-400" />
               {featuredOnly ? 'Showing Featured' : 'Featured Only'}
             </button>
           </div>
@@ -145,22 +150,22 @@ export function Projects({ onSelectProject }) {
                   type="button"
                   aria-selected={active}
                   onClick={() => setSelectedCategory(category)}
-                  className={`relative inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors ${
+                  className={`relative isolate inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors ${
                     active
                       ? 'text-white'
-                      : 'border border-line bg-surface-elevated text-muted hover:border-accent-blue/45 hover:text-ink'
+                      : 'border border-line bg-surface-elevated text-muted hover:border-emerald-400/45 hover:text-ink'
                   }`}
                 >
                   {active ? (
                     <motion.span
                       layoutId="project-filter-pill"
                       transition={{ type: 'spring', stiffness: 420, damping: 32 }}
-                      className="absolute inset-0 -z-10 rounded-full bg-gradient-to-r from-blue-600 to-purple-600"
+                      className="absolute inset-0 z-0 rounded-full bg-gradient-to-r from-emerald-600 via-teal-600 to-amber-600"
                     />
                   ) : null}
-                  <span>{category}</span>
+                  <span className="relative z-10">{category}</span>
                   <span
-                    className={`font-mono text-[10px] ${
+                    className={`relative z-10 font-mono text-[10px] ${
                       active ? 'text-white/85' : 'text-subtle'
                     }`}
                   >
@@ -172,37 +177,42 @@ export function Projects({ onSelectProject }) {
           </div>
         </div>
 
-        {/* Results status */}
-        <div className="mb-5 flex items-center justify-between text-xs text-subtle">
+        {/* Results status + active FX pill */}
+        <div className="mb-5 flex flex-wrap items-center justify-between gap-2 text-xs text-subtle">
           <p className="font-mono">
             Showing <span className="text-ink font-semibold">{filteredProjects.length}</span> of{' '}
             {projects.length} projects
           </p>
-          {(selectedCategory !== 'All' || searchQuery || featuredOnly) ? (
-            <button
-              type="button"
-              onClick={clearFilters}
-              className="font-mono text-accent-blue hover:underline"
-            >
-              Reset filters
-            </button>
-          ) : null}
+          <div className="flex items-center gap-3">
+            <span className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 font-mono text-[10.5px] ${fxMeta.accent}`}>
+              <Wand2 className="h-3 w-3" />
+              FX: {fxMeta.label}
+            </span>
+            {(selectedCategory !== 'All' || searchQuery || featuredOnly) ? (
+              <button
+                type="button"
+                onClick={clearFilters}
+                className="font-mono text-accent-emerald hover:underline"
+              >
+                Reset filters
+              </button>
+            ) : null}
+          </div>
         </div>
 
-        {/* Project Grid with smooth animated layout transitions */}
+        {/* Project Grid keyed by selectedCategory so bespoke entrance motion replays smoothly */}
         {filteredProjects.length > 0 ? (
-          <motion.div layout className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            <AnimatePresence mode="popLayout">
-              {filteredProjects.map((project, index) => (
-                <ProjectCard
-                  key={project.id}
-                  project={project}
-                  index={index}
-                  onOpen={onSelectProject}
-                />
-              ))}
-            </AnimatePresence>
-          </motion.div>
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {filteredProjects.map((project, index) => (
+              <ProjectCard
+                key={`${selectedCategory}-${project.id}`}
+                project={project}
+                index={index}
+                activeCategory={selectedCategory}
+                onOpen={onSelectProject}
+              />
+            ))}
+          </div>
         ) : (
           <div className="glass-card rounded-3xl p-12 text-center">
             <p className="font-display text-lg font-bold text-ink">

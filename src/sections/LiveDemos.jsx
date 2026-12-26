@@ -28,7 +28,7 @@ export function LiveDemos({ onSelectProject }) {
           eyebrow="Interactive Demos"
           title="Try live browser"
           highlight="mini-labs right here"
-          description="Six interactive previews ported directly from my algorithms, Flask ML pipelines, and engineering coursework — running right inside your browser."
+          description="Twelve interactive browser mini-labs ported from my algorithms, Flask ML models, NLP apps, and coursework."
         />
 
         <Reveal>
@@ -51,7 +51,7 @@ export function LiveDemos({ onSelectProject }) {
                       type="button"
                       aria-selected={active}
                       onClick={() => setActiveId(id)}
-                      className={`relative inline-flex items-center gap-2 rounded-xl px-3.5 py-2 text-xs font-medium transition-colors ${
+                      className={`relative isolate inline-flex items-center gap-2 rounded-xl px-3.5 py-2 text-xs font-medium transition-colors ${
                         active ? 'text-white' : 'text-muted hover:text-ink border border-line bg-surface'
                       }`}
                     >
@@ -59,11 +59,11 @@ export function LiveDemos({ onSelectProject }) {
                         <motion.span
                           layoutId="live-demo-tab-pill"
                           transition={{ type: 'spring', stiffness: 420, damping: 32 }}
-                          className="absolute inset-0 -z-10 rounded-xl bg-gradient-to-r from-blue-600 to-purple-600 shadow-glow"
+                          className="absolute inset-0 z-0 rounded-xl bg-gradient-to-r from-emerald-600 via-teal-600 to-amber-600 shadow-glow"
                         />
                       ) : null}
-                      <Play className="h-3 w-3 shrink-0" />
-                      <span>{proj?.title || demo.label}</span>
+                      <Play className="relative z-10 h-3 w-3 shrink-0" />
+                      <span className="relative z-10">{proj?.title || demo.label}</span>
                     </button>
                   );
                 })}

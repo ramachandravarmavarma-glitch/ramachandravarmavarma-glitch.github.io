@@ -62,8 +62,8 @@ export function BackToTop() {
             />
             <defs>
               <linearGradient id="backToTopGrad" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stopColor="#38bdf8" />
-                <stop offset="100%" stopColor="#a78bfa" />
+                <stop offset="0%" stopColor="#34d399" />
+                <stop offset="100%" stopColor="#f59e0b" />
               </linearGradient>
             </defs>
           </svg>

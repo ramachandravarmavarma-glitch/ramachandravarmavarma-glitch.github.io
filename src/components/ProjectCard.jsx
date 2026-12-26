@@ -3,24 +3,24 @@ import { ArrowUpRight, Clock, ExternalLink, FolderCode, Github, Play } from 'luc
 import { ProjectVisual } from './ProjectVisual';
 import { TiltCard } from './TiltCard';
 import { DEMO_MAP } from './demos/DemoRegistry';
+import { getCategoryCardVariant } from './CategoryFX';
 
 /**
- * Glassmorphic 3D-tilt project card with smooth filter transitions,
+ * Glassmorphic 3D-tilt project card with per-category entrance transitions,
  * real/placeholder link clarity, and live interactive demo launcher.
  */
-export function ProjectCard({ project, onOpen, index = 0 }) {
+export function ProjectCard({ project, onOpen, index = 0, activeCategory = 'All' }) {
   const isPlanned = project.sourceStatus === 'planned';
   const hasDemo = Boolean(DEMO_MAP[project.id]);
   const visibleTech = project.tech.slice(0, 4);
   const extraCount = project.tech.length - visibleTech.length;
+  const fx = getCategoryCardVariant(activeCategory);
 
   return (
     <motion.div
-      layout
-      initial={{ opacity: 0, y: 22, scale: 0.96 }}
-      animate={{ opacity: 1, y: 0, scale: 1 }}
-      exit={{ opacity: 0, scale: 0.92 }}
-      transition={{ duration: 0.36, delay: Math.min(index * 0.03, 0.18), ease: [0.22, 1, 0.36, 1] }}
+      initial={fx.initial}
+      animate={fx.animate}
+      transition={{ ...fx.transition, delay: Math.min(index * 0.035, 0.22) }}
       className="h-full"
     >
       <TiltCard maxTilt={4.5} className="h-full rounded-2xl">

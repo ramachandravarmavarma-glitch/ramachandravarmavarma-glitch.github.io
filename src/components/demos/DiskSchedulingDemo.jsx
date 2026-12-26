@@ -81,7 +81,7 @@ export function DiskSchedulingDemo() {
             onClick={() => setAlgo(name)}
             className={`rounded-xl px-3.5 py-1.5 font-mono text-xs font-medium transition-colors ${
               algo === name
-                ? 'bg-gradient-to-r from-blue-600 to-purple-600 text-white'
+                ? 'bg-gradient-to-r from-emerald-600 to-amber-600 text-white'
                 : 'border border-line bg-surface text-muted hover:text-ink'
             }`}
           >
@@ -132,8 +132,8 @@ export function DiskSchedulingDemo() {
         <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-44" role="img" aria-label={`${algo} disk head movement graph`}>
           <defs>
             <linearGradient id="seekGrad" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stopColor="#38bdf8" />
-              <stop offset="100%" stopColor="#a78bfa" />
+              <stop offset="0%" stopColor="#34d399" />
+              <stop offset="100%" stopColor="#f59e0b" />
             </linearGradient>
           </defs>
           {[0, 50, 100, 150, 199].map((tick) => {

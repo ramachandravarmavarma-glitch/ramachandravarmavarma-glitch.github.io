@@ -74,7 +74,7 @@ export function AlgorBiblioDemo() {
               onClick={() => setAlgo(key)}
               className={`rounded-xl px-3 py-1.5 font-mono text-xs font-medium transition-colors ${
                 algo === key
-                  ? 'bg-gradient-to-r from-blue-600 to-purple-600 text-white'
+                  ? 'bg-gradient-to-r from-emerald-600 to-amber-600 text-white'
                   : 'border border-line bg-surface text-muted hover:text-ink'
               }`}
             >

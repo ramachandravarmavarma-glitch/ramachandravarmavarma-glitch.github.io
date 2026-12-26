@@ -170,7 +170,7 @@ export function ProjectModal({ project, initialTab = 'overview', onClose }) {
                             <motion.span
                               layoutId="modal-tab-pill"
                               transition={{ type: 'spring', stiffness: 420, damping: 32 }}
-                              className="absolute inset-0 -z-10 rounded-lg bg-gradient-to-r from-blue-600 to-purple-600"
+                              className="absolute inset-0 -z-10 rounded-lg bg-gradient-to-r from-emerald-600 to-amber-600"
                             />
                           ) : null}
                           <Icon className="h-3.5 w-3.5" />

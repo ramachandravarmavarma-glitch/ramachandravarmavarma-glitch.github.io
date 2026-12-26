@@ -18,10 +18,10 @@ const ICON_MAP = {
 };
 
 const LEVEL_STYLES = {
-  Intermediate: 'border-sky-400/40 bg-sky-500/10 text-sky-400',
-  'Beginner–Intermediate': 'border-indigo-400/40 bg-indigo-500/10 text-indigo-300',
-  Beginner: 'border-slate-400/35 bg-slate-500/10 text-muted',
-  Exploring: 'border-purple-400/40 bg-purple-500/10 text-purple-300',
+  Intermediate: 'border-emerald-400/45 bg-emerald-500/10 text-emerald-400',
+  'Beginner–Intermediate': 'border-teal-400/40 bg-teal-500/10 text-teal-300',
+  Beginner: 'border-stone-400/35 bg-stone-500/10 text-muted',
+  Exploring: 'border-amber-400/45 bg-amber-500/10 text-amber-400',
 };
 
 /**

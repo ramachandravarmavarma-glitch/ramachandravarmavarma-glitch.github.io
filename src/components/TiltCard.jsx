@@ -61,7 +61,7 @@ export function TiltCard({ children, className = '', maxTilt = 5.5 }) {
           className="pointer-events-none absolute inset-0 z-10 rounded-[inherit] transition-opacity duration-300"
           style={{
             opacity: spot.active ? 1 : 0,
-            background: `radial-gradient(360px circle at ${spot.x}% ${spot.y}%, rgba(56, 189, 248, 0.14), rgba(167, 139, 250, 0.06) 38%, transparent 70%)`,
+            background: `radial-gradient(360px circle at ${spot.x}% ${spot.y}%, rgba(16, 185, 129, 0.16), rgba(245, 158, 11, 0.07) 40%, transparent 72%)`,
           }}
         />
       ) : null}

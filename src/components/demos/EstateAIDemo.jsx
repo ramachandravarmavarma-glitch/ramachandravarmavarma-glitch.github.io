@@ -155,7 +155,7 @@ export function EstateAIDemo() {
         initial={{ scale: 0.98, opacity: 0.7 }}
         animate={{ scale: 1, opacity: 1 }}
         transition={{ duration: 0.18 }}
-        className="rounded-2xl border border-accent-blue/35 bg-gradient-to-br from-sky-500/15 to-purple-600/15 p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2"
+        className="rounded-2xl border border-accent-emerald/35 bg-gradient-to-br from-emerald-500/15 to-amber-500/15 p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2"
       >
         <div>
           <p className="font-mono text-[10.5px] uppercase tracking-wider text-accent-blue">
