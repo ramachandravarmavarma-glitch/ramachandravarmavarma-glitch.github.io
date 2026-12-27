@@ -68,15 +68,15 @@ export function Projects({ onSelectProject }) {
           <SectionHeading
             index="03"
             eyebrow="Projects"
-            title="All 16 local builds"
-            highlight="now on GitHub"
-            description="Click any category tab below to trigger a unique visual effect and card transition while browsing every project."
+            title="All 19 projects"
+            highlight="built & on GitHub"
+            description="Click any project to open Overview, Live Demo, and verified Source Code — or click a category tab to trigger a unique visual effect."
           />
 
           <div className="flex flex-wrap gap-2 lg:mb-12">
             <span className="inline-flex items-center gap-1.5 rounded-full border border-line bg-surface px-3.5 py-1.5 font-mono text-xs text-ink">
               <FolderGit2 className="h-3.5 w-3.5 text-emerald-400" />
-              {localCount} Local Found
+              {localCount} Built &amp; Verified
             </span>
             <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/35 bg-emerald-500/10 px-3.5 py-1.5 font-mono text-xs text-emerald-300">
               <span className="h-2 w-2 rounded-full bg-emerald-400" />
@@ -89,9 +89,11 @@ export function Projects({ onSelectProject }) {
               <Play className="h-3 w-3" />
               {DEMO_PROJECT_IDS.length} Live Demos
             </a>
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-line bg-surface px-3.5 py-1.5 font-mono text-xs text-amber-400">
-              {pendingCount} Source Pending
-            </span>
+            {pendingCount > 0 ? (
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-line bg-surface px-3.5 py-1.5 font-mono text-xs text-amber-400">
+                {pendingCount} Source Pending
+              </span>
+            ) : null}
           </div>
         </div>
 

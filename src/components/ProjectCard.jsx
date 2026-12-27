@@ -106,10 +106,10 @@ export function ProjectCard({ project, onOpen, index = 0, activeCategory = 'All'
                     href={project.githubUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 rounded-xl border border-line bg-surface-elevated px-3 py-1.5 text-xs font-medium text-ink hover:border-accent-blue/60 hover:text-accent-blue transition-colors"
+                    className="inline-flex items-center gap-1.5 rounded-xl border border-line bg-surface-elevated px-3 py-1.5 text-xs font-medium text-ink hover:border-emerald-400/60 hover:text-emerald-400 transition-colors"
                   >
                     <Github className="h-3.5 w-3.5" />
-                    GitHub
+                    Code
                   </a>
                 ) : (
                   <button
@@ -157,9 +157,10 @@ export function ProjectCard({ project, onOpen, index = 0, activeCategory = 'All'
 
               <button
                 type="button"
-                onClick={() => onOpen(project, 'overview')}
-                aria-label={`Open ${project.title} details`}
-                className="inline-flex h-8 w-8 items-center justify-center rounded-xl border border-line text-muted hover:border-accent-blue/60 hover:text-accent-blue transition-colors"
+                onClick={() => onOpen(project, 'code')}
+                aria-label={`View ${project.title} source code`}
+                title="View source code excerpt"
+                className="inline-flex h-8 w-8 items-center justify-center rounded-xl border border-line text-muted hover:border-amber-400/60 hover:text-amber-300 transition-colors"
               >
                 <ArrowUpRight className="h-4 w-4" />
               </button>

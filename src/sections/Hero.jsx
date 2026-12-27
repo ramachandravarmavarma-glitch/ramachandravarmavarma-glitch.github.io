@@ -229,7 +229,7 @@ export function Hero({ onDownloadResumeClick }) {
                   <p className="font-display text-lg font-bold text-ink">
                     <AnimatedCounter value={localProjectCount} durationMs={950} />
                   </p>
-                  <p className="font-mono text-[10px] uppercase tracking-wider text-subtle">Local Apps</p>
+                  <p className="font-mono text-[10px] uppercase tracking-wider text-subtle">GitHub Apps</p>
                 </div>
                 <div className="rounded-xl border border-line bg-surface-elevated p-3 text-center">
                   <Award className="mx-auto h-4 w-4 text-accent-cyan mb-1" />

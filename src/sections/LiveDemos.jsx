@@ -28,7 +28,7 @@ export function LiveDemos({ onSelectProject }) {
           eyebrow="Interactive Demos"
           title="Try live browser"
           highlight="mini-labs right here"
-          description="Twelve interactive browser mini-labs ported from my algorithms, Flask ML models, NLP apps, and coursework."
+          description="All 19 projects include interactive browser mini-labs — try algorithms, real ML weights, multi-supplier optimization, voting locks, and source code previews."
         />
 
         <Reveal>
