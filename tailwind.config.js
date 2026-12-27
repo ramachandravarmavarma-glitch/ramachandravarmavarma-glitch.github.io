@@ -6,6 +6,7 @@ export default {
     extend: {
       fontFamily: {
         display: ['"Syne"', '"DM Sans"', 'system-ui', 'sans-serif'],
+        condensed: ['"Barlow Condensed"', '"Syne"', 'sans-serif'],
         sans: ['"DM Sans"', 'system-ui', '-apple-system', 'sans-serif'],
         mono: ['"IBM Plex Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
       },

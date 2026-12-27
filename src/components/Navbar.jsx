@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Menu, X } from 'lucide-react';
+import { Menu, MousePointer2, X } from 'lucide-react';
 import { ThemeToggle } from './ThemeToggle';
 import { profile } from '../data/profile';
 
@@ -19,7 +19,7 @@ export const navLinks = [
 /**
  * Sticky glassmorphic navigation bar with scroll-spy highlight and mobile drawer.
  */
-export function Navbar({ activeId, theme, onToggleTheme, onNavigateHome }) {
+export function Navbar({ activeId, theme, onToggleTheme, swarmEnabled, onToggleSwarm, onNavigateHome }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
@@ -102,6 +102,22 @@ export function Navbar({ activeId, theme, onToggleTheme, onNavigateHome }) {
 
         {/* Actions */}
         <div className="flex items-center gap-2.5">
+          {onToggleSwarm ? (
+            <button
+              type="button"
+              onClick={onToggleSwarm}
+              aria-pressed={swarmEnabled}
+              title={swarmEnabled ? 'Pause roaming AI agent cursors' : 'Enable roaming AI agent cursors'}
+              className={`hidden md:inline-flex items-center gap-1.5 rounded-xl border px-2.5 py-2 font-mono text-[10.5px] font-medium transition-colors ${
+                swarmEnabled
+                  ? 'border-emerald-400/45 bg-emerald-500/10 text-emerald-400'
+                  : 'border-line bg-surface text-subtle hover:text-ink'
+              }`}
+            >
+              <MousePointer2 className="h-3.5 w-3.5" />
+              <span>FX {swarmEnabled ? 'ON' : 'OFF'}</span>
+            </button>
+          ) : null}
           <ThemeToggle theme={theme} onToggle={onToggleTheme} />
           <a
             href="#contact"

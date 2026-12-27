@@ -208,6 +208,69 @@ html.light .text-gradient {
   animation: ribbonGlide 9s ease-in-out infinite;
 }
 
+/* Viral portfolio marquee, 3D perspective floor grid & outlined display footer */
+@keyframes marqueeScroll {
+  0% { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(-50%, 0, 0); }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 28s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+.hero-floor-grid {
+  background-image:
+    linear-gradient(to right, rgba(16, 185, 129, 0.22) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(16, 185, 129, 0.2) 1px, transparent 1px);
+  background-size: 56px 40px;
+  transform: perspective(520px) rotateX(68deg);
+  transform-origin: center bottom;
+}
+
+html.light .hero-floor-grid {
+  background-image:
+    linear-gradient(to right, rgba(4, 120, 87, 0.2) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(4, 120, 87, 0.16) 1px, transparent 1px);
+}
+
+.text-outline-display {
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(244, 242, 236, 0.42);
+  transition: -webkit-text-stroke-color 0.35s ease, color 0.35s ease;
+}
+
+.text-outline-display:hover {
+  -webkit-text-stroke-color: rgba(16, 185, 129, 0.9);
+  color: rgba(16, 185, 129, 0.08);
+}
+
+html.light .text-outline-display {
+  -webkit-text-stroke: 1.5px rgba(18, 22, 20, 0.38);
+}
+
+html.light .text-outline-display:hover {
+  -webkit-text-stroke-color: rgba(4, 120, 87, 0.92);
+  color: rgba(4, 120, 87, 0.06);
+}
+
+/* Figma-style wireframe corner anchors */
+@keyframes draftFrameFlash {
+  0% { opacity: 0; transform: scale(0.985); }
+  22% { opacity: 1; transform: scale(1); }
+  75% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+.animate-draft-flash {
+  animation: draftFrameFlash 1.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
 ::-webkit-scrollbar {
   width: 9px;
 }

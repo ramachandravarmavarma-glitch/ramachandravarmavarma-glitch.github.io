@@ -13,6 +13,7 @@ import {
 import { profile } from '../data/profile';
 import { Reveal } from '../components/Reveal';
 import { SectionHeading } from '../components/SectionHeading';
+import { CursorSphere } from '../components/CursorSphere';
 
 const INITIAL_FORM = {
   name: '',
@@ -146,13 +147,23 @@ export function Contact() {
   return (
     <section id="contact" className="relative overflow-x-clip py-20 sm:py-28">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
-        <SectionHeading
-          index="08"
-          eyebrow="Contact"
-          title="Let's build something"
-          highlight="together"
-          description="Open to internships, collaborative student builds, and entry-level Python/web development opportunities."
-        />
+        <div className="grid gap-8 lg:grid-cols-12 lg:items-center mb-10">
+          <div className="lg:col-span-7">
+            <p className="font-mono text-xs uppercase tracking-[0.26em] text-amber-400 mb-3">
+              08 · Contact
+            </p>
+            <h2 className="font-condensed text-5xl sm:text-6xl lg:text-7xl font-extrabold italic uppercase leading-[0.9] tracking-tight">
+              <span className="text-ink block">Let&apos;s Build</span>
+              <span className="text-gradient block">Something Bold.</span>
+            </h2>
+            <p className="mt-4 text-base text-muted max-w-xl leading-relaxed">
+              Open to internships, collaborative student builds, and entry-level Python/web development opportunities.
+            </p>
+          </div>
+          <div className="lg:col-span-5 flex justify-center lg:justify-end">
+            <CursorSphere />
+          </div>
+        </div>
 
         <div className="grid gap-8 lg:grid-cols-12">
           {/* Left info column */}

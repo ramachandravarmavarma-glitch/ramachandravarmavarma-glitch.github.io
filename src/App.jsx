@@ -7,6 +7,10 @@ import { LoadingScreen } from './components/LoadingScreen';
 import { ScrollProgress } from './components/ScrollProgress';
 import { BackToTop } from './components/BackToTop';
 import { ParticleBackdrop } from './components/ParticleBackdrop';
+import { MultiplayerCursors } from './components/MultiplayerCursors';
+import { ViewportEdgeRails } from './components/ViewportEdgeRails';
+import { TechMarquee } from './components/TechMarquee';
+import { StatementBand } from './components/StatementBand';
 import { ProjectModal } from './components/ProjectModal';
 import { NotFoundPage } from './components/NotFoundPage';
 import { Hero } from './sections/Hero';
@@ -38,6 +42,7 @@ export default function App() {
   const activeId = useScrollSpy(sectionIds);
 
   const [loading, setLoading] = useState(!reducedMotion);
+  const [swarmEnabled, setSwarmEnabled] = useState(true);
   const [modalState, setModalState] = useState({ project: null, tab: 'overview' });
   const [showNotFound, setShowNotFound] = useState(isUnknownRoute);
   const [resumeTrigger, setResumeTrigger] = useState(0);
@@ -99,12 +104,14 @@ export default function App() {
     <MotionConfig reducedMotion="user">
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[120] focus:rounded-xl focus:bg-blue-600 focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[120] focus:rounded-xl focus:bg-emerald-600 focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
       >
         Skip to main content
       </a>
 
       <ParticleBackdrop theme={theme} />
+      <ViewportEdgeRails />
+      <MultiplayerCursors enabled={swarmEnabled && !modalState.project} />
       <LoadingScreen isVisible={loading} />
       <CustomCursor />
       <ScrollProgress />
@@ -113,6 +120,8 @@ export default function App() {
         activeId={showNotFound ? '' : activeId}
         theme={theme}
         onToggleTheme={toggleTheme}
+        swarmEnabled={swarmEnabled}
+        onToggleSwarm={() => setSwarmEnabled((v) => !v)}
         onNavigateHome={handleGoHome}
       />
 
@@ -121,10 +130,13 @@ export default function App() {
       ) : (
         <main id="main-content" tabIndex={-1} className="outline-none">
           <Hero onDownloadResumeClick={handleHeroResumeClick} />
+          <TechMarquee />
           <About />
           <Skills />
+          <TechMarquee reverse />
           <Projects onSelectProject={handleSelectProject} />
           <LiveDemos onSelectProject={handleSelectProject} />
+          <StatementBand />
           <Education />
           <Achievements />
           <Resume triggerFeedback={resumeTrigger} />

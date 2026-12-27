@@ -10,6 +10,8 @@ import {
 import { profile } from '../data/profile';
 import { Reveal } from '../components/Reveal';
 import { SectionHeading } from '../components/SectionHeading';
+import { ScrollWordReveal } from '../components/ScrollWordReveal';
+import { DraftFrame } from '../components/DraftFrame';
 
 const INTEREST_ICONS = {
   'Artificial Intelligence': Brain,
@@ -35,6 +37,17 @@ export function About() {
           highlight="AI, Python & real software"
           description="Grounded in core computer science coursework and driven by hands-on experimentation."
         />
+
+        {/* Scroll-scrubbed word-by-word editorial highlight statement */}
+        <DraftFrame label="Philosophy" size="Scroll Reveal" className="mb-10">
+          <div className="glass-card rounded-3xl p-6 sm:p-10">
+            <ScrollWordReveal
+              text="I learn by building complete software — turning coursework in Python, Flask, SQL, and machine learning into 19 tested repositories and interactive browser demos you can explore live today."
+              highlightWords={['Python', 'Flask', 'SQL', '19', 'interactive', 'live']}
+              className="font-display text-2xl sm:text-3xl lg:text-[2.15rem] font-semibold leading-[1.3] tracking-tight text-ink"
+            />
+          </div>
+        </DraftFrame>
 
         <div className="grid gap-8 lg:grid-cols-12 items-start">
           {/* Narrative */}

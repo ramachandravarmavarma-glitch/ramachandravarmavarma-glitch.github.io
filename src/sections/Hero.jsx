@@ -18,6 +18,7 @@ import { TypingText } from '../components/TypingText';
 import { AnimatedCounter } from '../components/AnimatedCounter';
 import { MagneticWrap } from '../components/MagneticWrap';
 import { TiltCard } from '../components/TiltCard';
+import { DraftFrame } from '../components/DraftFrame';
 
 /**
  * Hero section with asymmetric editorial layout, scroll-linked parallax portrait,
@@ -40,6 +41,22 @@ export function Hero({ onDownloadResumeClick }) {
       aria-label="Introduction"
       className="relative min-h-screen flex items-center pt-28 pb-16 sm:pt-32 sm:pb-24 overflow-hidden"
     >
+      {/* Giant editorial background wordmark (echoing viral portfolio Hero) */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-24 sm:top-20 flex justify-center overflow-hidden select-none"
+      >
+        <span className="font-condensed text-[21vw] sm:text-[18vw] lg:text-[15.5rem] font-extrabold italic uppercase leading-none tracking-tight text-gradient opacity-[0.14]">
+          PORTFOLIO
+        </span>
+      </div>
+
+      {/* 3D Perspective receding floor grid at Hero base */}
+      <div
+        aria-hidden="true"
+        className="hero-floor-grid pointer-events-none absolute -bottom-16 left-[-20%] right-[-20%] h-72 opacity-55 [mask-image:linear-gradient(to_top,black_30%,transparent_100%)]"
+      />
+
       {/* Subtle architectural grid & ambient parallax glow orbs */}
       <div
         aria-hidden="true"
@@ -182,8 +199,9 @@ export function Hero({ onDownloadResumeClick }) {
               className="absolute -inset-3 rounded-[2.2rem] bg-gradient-to-tr from-emerald-500/35 via-transparent to-amber-500/32 blur-2xl opacity-75"
             />
 
-            <TiltCard maxTilt={5} className="rounded-[2rem]">
-              <div className="glass-card relative overflow-hidden rounded-[2rem] p-5 sm:p-6">
+            <DraftFrame label="Portrait" size="Rama · 2028">
+              <TiltCard maxTilt={5} className="rounded-[2rem]">
+                <div className="glass-card relative overflow-hidden rounded-[2rem] p-5 sm:p-6">
               <div className="relative overflow-hidden rounded-2xl border border-line bg-[#070d1f] aspect-square">
                 <img
                   src={profile.photo.src}
@@ -239,8 +257,9 @@ export function Hero({ onDownloadResumeClick }) {
                   <p className="font-mono text-[10px] uppercase tracking-wider text-subtle">Class Of</p>
                 </div>
               </div>
-              </div>
-            </TiltCard>
+                </div>
+              </TiltCard>
+            </DraftFrame>
           </div>
         </motion.div>
       </div>

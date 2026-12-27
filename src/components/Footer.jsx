@@ -1,16 +1,37 @@
-import { Github, Linkedin, Mail, Code2 } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { Github, Linkedin, Mail, Code2, ArrowUp } from 'lucide-react';
 import { profile } from '../data/profile';
 import { navLinks } from './Navbar';
 
+function formatIST(date) {
+  try {
+    return new Intl.DateTimeFormat('en-IN', {
+      timeZone: 'Asia/Kolkata',
+      hour: '2-digit',
+      minute: '2-digit',
+      second: '2-digit',
+      hour12: false,
+    }).format(date);
+  } catch {
+    return date.toTimeString().slice(0, 8);
+  }
+}
+
 /**
- * Clean portfolio footer with verified links and quick navigation.
+ * Editorial footer featuring the giant outlined display name & live IST clock.
  */
 export function Footer({ onNavigate404 }) {
   const year = new Date().getFullYear();
+  const [istTime, setIstTime] = useState(() => formatIST(new Date()));
+
+  useEffect(() => {
+    const id = setInterval(() => setIstTime(formatIST(new Date())), 1000);
+    return () => clearInterval(id);
+  }, []);
 
   return (
-    <footer className="relative border-t border-line bg-surface backdrop-blur-md">
-      <div className="mx-auto max-w-7xl px-5 sm:px-8 py-12">
+    <footer className="relative overflow-hidden border-t border-line bg-surface backdrop-blur-md">
+      <div className="mx-auto max-w-7xl px-5 sm:px-8 pt-12 pb-6">
         <div className="grid gap-10 md:grid-cols-12 items-start">
           {/* Brand summary */}
           <div className="md:col-span-5">
@@ -26,8 +47,8 @@ export function Footer({ onNavigate404 }) {
               </div>
             </div>
             <p className="mt-4 text-sm text-muted leading-relaxed max-w-sm">
-              Built with React, Vite, Tailwind CSS, Framer Motion, and Lucide icons. All project
-              data lives in editable files under <code className="font-mono text-xs text-ink">src/data/</code>.
+              19 public GitHub repositories, 19 live browser mini-labs, and verified source code
+              previews built with React, Vite, Tailwind CSS &amp; Framer Motion.
             </p>
           </div>
 
@@ -41,7 +62,7 @@ export function Footer({ onNavigate404 }) {
                 <li key={link.id}>
                   <a
                     href={`#${link.id}`}
-                    className="text-muted hover:text-accent-blue transition-colors"
+                    className="text-muted hover:text-emerald-400 transition-colors"
                   >
                     {link.label}
                   </a>
@@ -61,7 +82,7 @@ export function Footer({ onNavigate404 }) {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="GitHub profile"
-                className="flex h-10 w-10 items-center justify-center rounded-xl border border-line bg-surface text-muted hover:border-accent-blue/60 hover:text-accent-blue transition-colors"
+                className="flex h-10 w-10 items-center justify-center rounded-xl border border-line bg-surface text-muted hover:border-emerald-400/60 hover:text-emerald-400 transition-colors"
               >
                 <Github className="h-4 w-4" />
               </a>
@@ -69,16 +90,15 @@ export function Footer({ onNavigate404 }) {
                 href={profile.contact.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="LinkedIn profile (editable placeholder)"
-                title={profile.contact.linkedinIsPlaceholder ? 'Replace with your LinkedIn URL in src/data/profile.js' : 'LinkedIn'}
-                className="flex h-10 w-10 items-center justify-center rounded-xl border border-line bg-surface text-muted hover:border-accent-blue/60 hover:text-accent-blue transition-colors"
+                aria-label="LinkedIn profile"
+                className="flex h-10 w-10 items-center justify-center rounded-xl border border-line bg-surface text-muted hover:border-emerald-400/60 hover:text-emerald-400 transition-colors"
               >
                 <Linkedin className="h-4 w-4" />
               </a>
               <a
                 href={`mailto:${profile.contact.email}`}
-                aria-label="Email (editable placeholder)"
-                className="flex h-10 w-10 items-center justify-center rounded-xl border border-line bg-surface text-muted hover:border-accent-blue/60 hover:text-accent-blue transition-colors"
+                aria-label="Email Rama Chandra Varma"
+                className="flex h-10 w-10 items-center justify-center rounded-xl border border-line bg-surface text-muted hover:border-emerald-400/60 hover:text-emerald-400 transition-colors"
               >
                 <Mail className="h-4 w-4" />
               </a>
@@ -86,7 +106,7 @@ export function Footer({ onNavigate404 }) {
             <button
               type="button"
               onClick={onNavigate404}
-              className="mt-4 inline-flex items-center gap-1.5 font-mono text-[11px] text-subtle hover:text-accent-blue transition-colors"
+              className="mt-4 inline-flex items-center gap-1.5 font-mono text-[11px] text-subtle hover:text-emerald-400 transition-colors"
             >
               <Code2 className="h-3 w-3" />
               Preview custom 404 page
@@ -94,11 +114,25 @@ export function Footer({ onNavigate404 }) {
           </div>
         </div>
 
-        <div className="mt-10 pt-6 border-t border-line flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-subtle">
-          <p>© {year} {profile.fullName}. All rights reserved.</p>
-          <p className="font-mono">
-            {profile.location} · Class of {profile.graduationYear}
+        {/* Monumental hollow outlined wordmark */}
+        <div className="mt-10 pt-6 border-t border-line overflow-hidden select-none text-center">
+          <p className="text-outline-display font-condensed text-[8.4vw] sm:text-[7.2vw] lg:text-[6.1rem] xl:text-[6.6rem] font-extrabold italic uppercase leading-[0.9] tracking-tight whitespace-nowrap">
+            Rama Chandra Varma
           </p>
+        </div>
+
+        <div className="mt-6 pt-4 border-t border-line flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-subtle">
+          <p>© {year} {profile.fullName}</p>
+          <p className="font-mono uppercase tracking-widest text-[11px] text-emerald-400">
+            INDIA · {istTime} IST
+          </p>
+          <button
+            type="button"
+            onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+            className="inline-flex items-center gap-1 font-mono text-[11px] text-muted hover:text-ink transition-colors"
+          >
+            Back to top <ArrowUp className="h-3 w-3" />
+          </button>
         </div>
       </div>
     </footer>
