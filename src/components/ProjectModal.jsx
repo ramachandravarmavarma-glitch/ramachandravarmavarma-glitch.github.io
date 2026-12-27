@@ -102,9 +102,9 @@ export function ProjectModal({ project, initialTab = 'overview', onClose }) {
             className="glass-card relative flex max-h-[92vh] w-full max-w-4xl flex-col overflow-hidden rounded-3xl border border-line bg-surface-elevated"
           >
             {/* Always-visible top bar with prominent Title, Demo & Source Code buttons */}
-            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line bg-[#0a0f0d] px-5 sm:px-7 py-4">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line bg-[#120a0d] px-5 sm:px-7 py-4">
               <div className="min-w-0 pr-2">
-                <p className="font-mono text-[10px] uppercase tracking-widest text-emerald-400">
+                <p className="font-mono text-[10px] uppercase tracking-widest text-rose-400">
                   {project.originLabel}
                 </p>
                 <h3
@@ -132,9 +132,9 @@ export function ProjectModal({ project, initialTab = 'overview', onClose }) {
                     href={project.githubUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="btn-ghost inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-semibold hover:border-emerald-400/60"
+                    className="btn-ghost inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-semibold hover:border-rose-400/60"
                   >
-                    <Github className="h-3.5 w-3.5 text-emerald-400" />
+                    <Github className="h-3.5 w-3.5 text-rose-400" />
                     Source Code
                   </a>
                 ) : null}
@@ -143,7 +143,7 @@ export function ProjectModal({ project, initialTab = 'overview', onClose }) {
                   type="button"
                   onClick={onClose}
                   aria-label="Close project details"
-                  className="ml-1 flex h-9 w-9 items-center justify-center rounded-xl border border-line bg-surface text-ink hover:border-amber-400/60 hover:text-amber-300 transition-colors"
+                  className="ml-1 flex h-9 w-9 items-center justify-center rounded-xl border border-line bg-surface text-ink hover:border-orange-400/60 hover:text-orange-300 transition-colors"
                 >
                   <X className="h-4 w-4" />
                 </button>
@@ -171,7 +171,7 @@ export function ProjectModal({ project, initialTab = 'overview', onClose }) {
                         <motion.span
                           layoutId="modal-tab-pill"
                           transition={{ type: 'spring', stiffness: 420, damping: 32 }}
-                          className="absolute inset-0 z-0 rounded-lg bg-gradient-to-r from-emerald-600 via-teal-600 to-amber-600"
+                          className="absolute inset-0 z-0 rounded-lg bg-gradient-to-r from-rose-600 via-pink-600 to-orange-600"
                         />
                       ) : null}
                       <Icon className="relative z-10 h-3.5 w-3.5" />
@@ -203,7 +203,7 @@ export function ProjectModal({ project, initialTab = 'overview', onClose }) {
                   >
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <div>
-                        <p className="font-mono text-[11px] uppercase tracking-wider text-emerald-400">
+                        <p className="font-mono text-[11px] uppercase tracking-wider text-rose-400">
                           {demoEntry.label}
                         </p>
                         <p className="text-xs text-muted mt-0.5">{demoEntry.description}</p>
@@ -212,7 +212,7 @@ export function ProjectModal({ project, initialTab = 'overview', onClose }) {
                         <button
                           type="button"
                           onClick={() => setTab('code')}
-                          className="font-mono text-[11px] text-amber-400 hover:underline inline-flex items-center gap-1"
+                          className="font-mono text-[11px] text-orange-400 hover:underline inline-flex items-center gap-1"
                         >
                           <Code2 className="h-3 w-3" />
                           Inspect Source Excerpt
@@ -232,7 +232,7 @@ export function ProjectModal({ project, initialTab = 'overview', onClose }) {
                   >
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <div className="flex items-center gap-2">
-                        <span className="rounded-lg border border-emerald-400/35 bg-emerald-500/10 px-2.5 py-1 font-mono text-[11px] font-semibold text-emerald-300">
+                        <span className="rounded-lg border border-rose-400/35 bg-rose-500/10 px-2.5 py-1 font-mono text-[11px] font-semibold text-rose-300">
                           {snippet.file}
                         </span>
                         <span className="font-mono text-[10.5px] uppercase text-subtle">
@@ -262,8 +262,8 @@ export function ProjectModal({ project, initialTab = 'overview', onClose }) {
                       </div>
                     </div>
 
-                    <div className="overflow-x-auto rounded-2xl border border-line bg-[#060908] p-4">
-                      <pre className="font-mono text-[11.5px] leading-relaxed text-[#e6e4de]">
+                    <div className="overflow-x-auto rounded-2xl border border-line bg-[#0b0708] p-4">
+                      <pre className="font-mono text-[11.5px] leading-relaxed text-[#faf6f5]">
                         <code>{snippet.code}</code>
                       </pre>
                     </div>
@@ -278,7 +278,7 @@ export function ProjectModal({ project, initialTab = 'overview', onClose }) {
                     className="space-y-6"
                   >
                     {/* Gallery or cover visual */}
-                    <div className="overflow-hidden rounded-2xl border border-line bg-[#060a09]">
+                    <div className="overflow-hidden rounded-2xl border border-line bg-[#0c0709]">
                       {gallery && activeSlide ? (
                         <div className="relative">
                           <AnimatePresence mode="wait">
@@ -326,7 +326,7 @@ export function ProjectModal({ project, initialTab = 'overview', onClose }) {
                     </div>
 
                     <div>
-                      <p className="text-sm font-medium text-amber-400">{project.subtitle}</p>
+                      <p className="text-sm font-medium text-orange-400">{project.subtitle}</p>
                       <p className="mt-2 text-sm sm:text-base text-muted leading-relaxed">
                         {project.description}
                       </p>
@@ -340,7 +340,7 @@ export function ProjectModal({ project, initialTab = 'overview', onClose }) {
                         <ul className="grid gap-2.5 sm:grid-cols-2">
                           {project.highlights.map((item) => (
                             <li key={item} className="flex items-start gap-2.5 text-sm text-ink/90">
-                              <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" />
+                              <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-rose-400" />
                               <span>{item}</span>
                             </li>
                           ))}

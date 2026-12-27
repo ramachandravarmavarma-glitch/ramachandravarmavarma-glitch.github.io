@@ -54,7 +54,7 @@ export function ProjectVisual({ project, heightClass = 'h-48', showCaptionBadge 
           loading="lazy"
           className={`h-full w-full object-cover ${isReal ? 'object-top' : 'object-center'} transition-transform duration-700 ease-out group-hover:scale-110`}
         />
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#050811]/85 via-[#050811]/15 to-transparent" />
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#090607]/85 via-[#090607]/15 to-transparent" />
         {/* Subtle shimmer sweep on hover */}
         <div
           aria-hidden="true"
@@ -64,11 +64,11 @@ export function ProjectVisual({ project, heightClass = 'h-48', showCaptionBadge 
           <span
             className={`absolute bottom-3 left-3 inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 font-mono text-[10px] font-medium uppercase tracking-wider backdrop-blur-md ${
               isReal
-                ? 'border-emerald-400/40 bg-[#050811]/80 text-emerald-300'
-                : 'border-sky-400/35 bg-[#050811]/75 text-sky-200'
+                ? 'border-emerald-400/40 bg-[#090607]/80 text-emerald-200'
+                : 'border-rose-400/35 bg-[#090607]/80 text-rose-200'
             }`}
           >
-            <span className={`h-1.5 w-1.5 rounded-full ${isReal ? 'bg-emerald-400' : 'bg-sky-400'}`} />
+            <span className={`h-1.5 w-1.5 rounded-full ${isReal ? 'bg-emerald-400' : 'bg-orange-400'}`} />
             {badgeLabel}
           </span>
         ) : null}
@@ -77,9 +77,9 @@ export function ProjectVisual({ project, heightClass = 'h-48', showCaptionBadge 
   }
 
   const theme = project.visualTheme || {
-    from: '#0ea5e9',
-    via: '#6366f1',
-    to: '#a855f7',
+    from: '#f43f5e',
+    via: '#e11d48',
+    to: '#f97316',
     motif: 'grid',
     tag: 'PROJECT',
   };
@@ -133,10 +133,10 @@ export function ProjectVisual({ project, heightClass = 'h-48', showCaptionBadge 
       <div className="relative flex items-center justify-between px-4 pt-3.5">
         <div className="flex items-center gap-1.5" aria-hidden="true">
           <span className="h-2 w-2 rounded-full bg-rose-400/70" />
-          <span className="h-2 w-2 rounded-full bg-amber-400/70" />
-          <span className="h-2 w-2 rounded-full bg-emerald-400/70" />
+          <span className="h-2 w-2 rounded-full bg-orange-400/70" />
+          <span className="h-2 w-2 rounded-full bg-rose-400/70" />
         </div>
-        <span className="rounded-full border border-white/15 bg-black/35 px-2.5 py-0.5 font-mono text-[10px] tracking-wider text-sky-200 backdrop-blur-md">
+        <span className="rounded-full border border-white/15 bg-black/35 px-2.5 py-0.5 font-mono text-[10px] tracking-wider text-rose-200 backdrop-blur-md">
           {theme.tag}
         </span>
       </div>
@@ -155,7 +155,7 @@ export function ProjectVisual({ project, heightClass = 'h-48', showCaptionBadge 
       </div>
 
       {showCaptionBadge ? (
-        <span className="absolute bottom-2.5 left-3 rounded-full border border-white/15 bg-[#050811]/70 px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-wider text-slate-300 backdrop-blur-md">
+        <span className="absolute bottom-2.5 left-3 rounded-full border border-white/15 bg-[#090607]/70 px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-wider text-slate-300 backdrop-blur-md">
           {project.sourceStatus === 'planned' ? 'Preview Placeholder' : 'Stylized Cover'}
         </span>
       ) : null}

@@ -20,7 +20,7 @@ export function LiveDemos({ onSelectProject }) {
     <section id="demos" className="relative overflow-x-clip py-20 sm:py-28">
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute right-0 top-24 h-72 w-72 rounded-full bg-cyan-500/15 blur-[110px]"
+        className="pointer-events-none absolute right-0 top-24 h-72 w-72 rounded-full bg-orange-500/15 blur-[110px]"
       />
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <SectionHeading
@@ -59,7 +59,7 @@ export function LiveDemos({ onSelectProject }) {
                         <motion.span
                           layoutId="live-demo-tab-pill"
                           transition={{ type: 'spring', stiffness: 420, damping: 32 }}
-                          className="absolute inset-0 z-0 rounded-xl bg-gradient-to-r from-emerald-600 via-teal-600 to-amber-600 shadow-glow"
+                          className="absolute inset-0 z-0 rounded-xl bg-gradient-to-r from-rose-600 via-pink-600 to-orange-600 shadow-glow"
                         />
                       ) : null}
                       <Play className="relative z-10 h-3 w-3 shrink-0" />

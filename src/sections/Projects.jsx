@@ -75,22 +75,22 @@ export function Projects({ onSelectProject }) {
 
           <div className="flex flex-wrap gap-2 lg:mb-12">
             <span className="inline-flex items-center gap-1.5 rounded-full border border-line bg-surface px-3.5 py-1.5 font-mono text-xs text-ink">
-              <FolderGit2 className="h-3.5 w-3.5 text-emerald-400" />
+              <FolderGit2 className="h-3.5 w-3.5 text-rose-400" />
               {localCount} Built &amp; Verified
             </span>
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/35 bg-emerald-500/10 px-3.5 py-1.5 font-mono text-xs text-emerald-300">
-              <span className="h-2 w-2 rounded-full bg-emerald-400" />
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-rose-400/35 bg-rose-500/10 px-3.5 py-1.5 font-mono text-xs text-rose-300">
+              <span className="h-2 w-2 rounded-full bg-rose-400" />
               {repoCount} GitHub Repos
             </span>
             <a
               href="#demos"
-              className="inline-flex items-center gap-1.5 rounded-full border border-amber-400/40 bg-amber-500/10 px-3.5 py-1.5 font-mono text-xs text-amber-300 hover:bg-amber-500/20 transition-colors"
+              className="inline-flex items-center gap-1.5 rounded-full border border-orange-400/40 bg-orange-500/10 px-3.5 py-1.5 font-mono text-xs text-orange-300 hover:bg-orange-500/20 transition-colors"
             >
               <Play className="h-3 w-3" />
               {DEMO_PROJECT_IDS.length} Live Demos
             </a>
             {pendingCount > 0 ? (
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-line bg-surface px-3.5 py-1.5 font-mono text-xs text-amber-400">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-line bg-surface px-3.5 py-1.5 font-mono text-xs text-orange-400">
                 {pendingCount} Source Pending
               </span>
             ) : null}
@@ -128,11 +128,11 @@ export function Projects({ onSelectProject }) {
               aria-pressed={featuredOnly}
               className={`inline-flex shrink-0 items-center justify-center gap-2 rounded-xl border px-4 py-2.5 text-xs font-semibold transition-all ${
                 featuredOnly
-                  ? 'border-amber-400/60 bg-amber-500/20 text-ink shadow-glow-purple'
-                  : 'border-line bg-surface-elevated text-muted hover:border-emerald-400/50 hover:text-ink'
+                  ? 'border-orange-400/60 bg-orange-500/20 text-ink shadow-glow-purple'
+                  : 'border-line bg-surface-elevated text-muted hover:border-rose-400/50 hover:text-ink'
               }`}
             >
-              <Sparkles className="h-3.5 w-3.5 text-amber-400" />
+              <Sparkles className="h-3.5 w-3.5 text-orange-400" />
               {featuredOnly ? 'Showing Featured' : 'Featured Only'}
             </button>
           </div>
@@ -155,14 +155,14 @@ export function Projects({ onSelectProject }) {
                   className={`relative isolate inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors ${
                     active
                       ? 'text-white'
-                      : 'border border-line bg-surface-elevated text-muted hover:border-emerald-400/45 hover:text-ink'
+                      : 'border border-line bg-surface-elevated text-muted hover:border-rose-400/45 hover:text-ink'
                   }`}
                 >
                   {active ? (
                     <motion.span
                       layoutId="project-filter-pill"
                       transition={{ type: 'spring', stiffness: 420, damping: 32 }}
-                      className="absolute inset-0 z-0 rounded-full bg-gradient-to-r from-emerald-600 via-teal-600 to-amber-600"
+                      className="absolute inset-0 z-0 rounded-full bg-gradient-to-r from-rose-600 via-pink-600 to-orange-600"
                     />
                   ) : null}
                   <span className="relative z-10">{category}</span>

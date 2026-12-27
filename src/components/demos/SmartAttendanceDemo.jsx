@@ -49,7 +49,7 @@ export function SmartAttendanceDemo() {
         >
           Reset
         </button>
-        <span className="font-mono text-xs text-emerald-400">
+        <span className="font-mono text-xs text-rose-400">
           Attendance: {presentCount}/{rows.length} ({pct}%)
         </span>
       </div>

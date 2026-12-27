@@ -74,7 +74,7 @@ export function AlgorBiblioDemo() {
               onClick={() => setAlgo(key)}
               className={`rounded-xl px-3 py-1.5 font-mono text-xs font-medium transition-colors ${
                 algo === key
-                  ? 'bg-gradient-to-r from-emerald-600 to-amber-600 text-white'
+                  ? 'bg-gradient-to-r from-rose-600 to-orange-600 text-white'
                   : 'border border-line bg-surface text-muted hover:text-ink'
               }`}
             >
@@ -116,9 +116,9 @@ export function AlgorBiblioDemo() {
               transition={{ type: 'spring', stiffness: 360, damping: 24 }}
               className={`rounded-xl border px-2 py-3 text-center font-mono text-xs transition-colors ${
                 isFound
-                  ? 'border-emerald-400 bg-emerald-500/20 text-emerald-300 shadow-lg'
+                  ? 'border-rose-400 bg-rose-500/20 text-rose-300 shadow-lg'
                   : isActive
-                    ? 'border-sky-400 bg-sky-500/20 text-sky-200 shadow-glow'
+                    ? 'border-orange-400 bg-orange-500/20 text-orange-200 shadow-glow'
                     : 'border-line bg-surface-elevated text-ink'
               }`}
             >

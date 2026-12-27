@@ -13,12 +13,12 @@ export function ViewportEdgeRails() {
       <motion.div
         aria-hidden="true"
         style={{ scaleY }}
-        className="pointer-events-none fixed left-0 top-0 bottom-0 z-40 hidden sm:block w-[2px] origin-top bg-gradient-to-b from-emerald-400 via-teal-400 to-amber-400 shadow-[0_0_16px_rgba(16,185,129,0.7)]"
+        className="pointer-events-none fixed left-0 top-0 bottom-0 z-40 hidden sm:block w-[2px] origin-top bg-gradient-to-b from-rose-400 via-pink-400 to-orange-400 shadow-[0_0_16px_rgba(244,63,94,0.72)]"
       />
       <motion.div
         aria-hidden="true"
         style={{ scaleY }}
-        className="pointer-events-none fixed right-0 top-0 bottom-0 z-40 hidden sm:block w-[2px] origin-top bg-gradient-to-b from-amber-400 via-emerald-400 to-teal-400 shadow-[0_0_16px_rgba(245,158,11,0.7)]"
+        className="pointer-events-none fixed right-0 top-0 bottom-0 z-40 hidden sm:block w-[2px] origin-top bg-gradient-to-b from-orange-400 via-rose-400 to-pink-400 shadow-[0_0_16px_rgba(249,115,22,0.72)]"
       />
     </>
   );

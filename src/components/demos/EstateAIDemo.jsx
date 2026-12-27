@@ -79,7 +79,7 @@ export function EstateAIDemo() {
             step={50}
             value={area}
             onChange={(e) => setArea(Number(e.target.value))}
-            className="w-full accent-sky-400"
+            className="w-full accent-rose-400"
           />
         </label>
 
@@ -114,7 +114,7 @@ export function EstateAIDemo() {
                 max={ctrl.max}
                 value={ctrl.val}
                 onChange={(e) => ctrl.set(Number(e.target.value))}
-                className="mt-1.5 w-full accent-purple-400"
+                className="mt-1.5 w-full accent-orange-400"
               />
             </label>
           ))}
@@ -134,7 +134,7 @@ export function EstateAIDemo() {
             type="button"
             onClick={() => setAc((v) => !v)}
             className={`rounded-xl border px-3 py-1.5 text-xs font-medium transition-colors ${
-              ac ? 'border-sky-400/50 bg-sky-500/15 text-sky-300' : 'border-line bg-surface text-muted'
+              ac ? 'border-rose-400/50 bg-rose-500/15 text-rose-300' : 'border-line bg-surface text-muted'
             }`}
           >
             AC: {ac ? 'Yes' : 'No'}
@@ -155,7 +155,7 @@ export function EstateAIDemo() {
         initial={{ scale: 0.98, opacity: 0.7 }}
         animate={{ scale: 1, opacity: 1 }}
         transition={{ duration: 0.18 }}
-        className="rounded-2xl border border-accent-emerald/35 bg-gradient-to-br from-emerald-500/15 to-amber-500/15 p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2"
+        className="rounded-2xl border border-accent-emerald/35 bg-gradient-to-br from-rose-500/15 to-orange-500/15 p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2"
       >
         <div>
           <p className="font-mono text-[10.5px] uppercase tracking-wider text-accent-blue">
@@ -170,7 +170,7 @@ export function EstateAIDemo() {
         </div>
         <div className="text-left sm:text-right font-mono text-[11px] text-muted space-y-1">
           <p>Real OLS weights from repo</p>
-          <p className="text-emerald-400">Test R² = 0.9053 (650 samples)</p>
+          <p className="text-rose-400">Test R² = 0.9053 (650 samples)</p>
         </div>
       </motion.div>
     </div>

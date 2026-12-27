@@ -73,7 +73,7 @@ export function LearnSpaceDemo() {
                 <tr
                   key={idx}
                   className={`border-b border-line/50 last:border-0 transition-colors ${
-                    active ? 'bg-sky-500/15 text-ink' : seen ? 'text-muted' : 'opacity-45'
+                    active ? 'bg-rose-500/15 text-ink' : seen ? 'text-muted' : 'opacity-45'
                   }`}
                 >
                   <td className="px-2.5 py-1.5">{idx + 1}</td>
@@ -100,15 +100,15 @@ export function LearnSpaceDemo() {
         <p className="text-xs font-semibold text-ink">{current.label}</p>
         <div className="space-y-2 font-mono text-xs">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="rounded-md bg-sky-500/20 px-2 py-0.5 text-sky-300 font-bold">S{step}</span>
+            <span className="rounded-md bg-rose-500/20 px-2 py-0.5 text-rose-300 font-bold">S{step}</span>
             {current.S.map((h) => (
-              <span key={h} className="rounded-lg border border-sky-400/35 bg-sky-500/10 px-2.5 py-1 text-sky-200">{h}</span>
+              <span key={h} className="rounded-lg border border-rose-400/35 bg-rose-500/10 px-2.5 py-1 text-rose-200">{h}</span>
             ))}
           </div>
           <div className="flex flex-wrap items-center gap-2">
-            <span className="rounded-md bg-purple-500/20 px-2 py-0.5 text-purple-300 font-bold">G{step}</span>
+            <span className="rounded-md bg-orange-500/20 px-2 py-0.5 text-orange-300 font-bold">G{step}</span>
             {current.G.map((h) => (
-              <span key={h} className="rounded-lg border border-purple-400/35 bg-purple-500/10 px-2.5 py-1 text-purple-200">{h}</span>
+              <span key={h} className="rounded-lg border border-orange-400/35 bg-orange-500/10 px-2.5 py-1 text-orange-200">{h}</span>
             ))}
           </div>
         </div>

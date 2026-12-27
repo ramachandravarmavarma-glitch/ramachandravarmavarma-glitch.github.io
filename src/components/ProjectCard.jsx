@@ -43,18 +43,18 @@ export function ProjectCard({ project, onOpen, index = 0, activeCategory = 'All'
             <div className="flex items-center justify-between gap-2 mb-2.5">
               <span className="inline-flex items-center gap-1.5 font-mono text-[10.5px] uppercase tracking-wider text-accent-blue">
                 {isPlanned ? (
-                  <Clock className="h-3 w-3 text-amber-400" />
+                  <Clock className="h-3 w-3 text-orange-400" />
                 ) : (
                   <FolderCode className="h-3 w-3 text-accent-cyan" />
                 )}
-                <span className={isPlanned ? 'text-amber-400' : ''}>
+                <span className={isPlanned ? 'text-orange-400' : ''}>
                   {isPlanned ? 'Source Pending' : project.category}
                 </span>
               </span>
               <div className="flex items-center gap-1.5">
                 {hasDemo ? (
-                  <span className="inline-flex items-center gap-1 rounded-full border border-emerald-400/35 bg-emerald-500/10 px-2 py-0.5 font-mono text-[9.5px] font-medium text-emerald-400">
-                    <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                  <span className="inline-flex items-center gap-1 rounded-full border border-rose-400/35 bg-rose-500/10 px-2 py-0.5 font-mono text-[9.5px] font-medium text-rose-400">
+                    <span className="h-1.5 w-1.5 rounded-full bg-rose-400 animate-pulse" />
                     Demo
                   </span>
                 ) : null}
@@ -106,7 +106,7 @@ export function ProjectCard({ project, onOpen, index = 0, activeCategory = 'All'
                     href={project.githubUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 rounded-xl border border-line bg-surface-elevated px-3 py-1.5 text-xs font-medium text-ink hover:border-emerald-400/60 hover:text-emerald-400 transition-colors"
+                    className="inline-flex items-center gap-1.5 rounded-xl border border-line bg-surface-elevated px-3 py-1.5 text-xs font-medium text-ink hover:border-rose-400/60 hover:text-rose-400 transition-colors"
                   >
                     <Github className="h-3.5 w-3.5" />
                     Code
@@ -160,7 +160,7 @@ export function ProjectCard({ project, onOpen, index = 0, activeCategory = 'All'
                 onClick={() => onOpen(project, 'code')}
                 aria-label={`View ${project.title} source code`}
                 title="View source code excerpt"
-                className="inline-flex h-8 w-8 items-center justify-center rounded-xl border border-line text-muted hover:border-amber-400/60 hover:text-amber-300 transition-colors"
+                className="inline-flex h-8 w-8 items-center justify-center rounded-xl border border-line text-muted hover:border-orange-400/60 hover:text-orange-300 transition-colors"
               >
                 <ArrowUpRight className="h-4 w-4" />
               </button>

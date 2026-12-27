@@ -25,13 +25,13 @@ export function FreeFireDemo() {
       for (let y = 0; y <= 180; y += 28) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(420, y); ctx.stroke(); }
 
       // Shrinking safe zone ring
-      ctx.strokeStyle = '#10b981';
+      ctx.strokeStyle = '#f43f5e';
       ctx.fillStyle = 'rgba(16,185,129,0.08)';
       ctx.lineWidth = 2;
       ctx.beginPath(); ctx.arc(210, 90, radius, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
 
       // Player center marker
-      ctx.fillStyle = '#34d399';
+      ctx.fillStyle = '#fb7185';
       ctx.beginPath(); ctx.arc(210, 90, 5, 0, Math.PI * 2); ctx.fill();
 
       bots.forEach((b) => {
@@ -41,7 +41,7 @@ export function FreeFireDemo() {
           b.vx += (210 - b.x) * 0.015;
           b.vy += (90 - b.y) * 0.015;
         }
-        ctx.fillStyle = '#f59e0b';
+        ctx.fillStyle = '#f97316';
         ctx.beginPath(); ctx.arc(b.x, b.y, 4, 0, Math.PI * 2); ctx.fill();
       });
       raf = window.requestAnimationFrame(loop);
@@ -54,9 +54,9 @@ export function FreeFireDemo() {
     <div className="space-y-3">
       <label className="flex items-center justify-between gap-4 text-xs text-muted">
         <span className="font-mono">Safe-Zone Radius: <strong className="text-ink">{radius}m</strong></span>
-        <input type="range" min={26} max={88} value={radius} onChange={(e) => setRadius(Number(e.target.value))} className="w-48 accent-emerald-400" />
+        <input type="range" min={26} max={88} value={radius} onChange={(e) => setRadius(Number(e.target.value))} className="w-48 accent-rose-400" />
       </label>
-      <div className="overflow-hidden rounded-2xl border border-line bg-[#060a09]">
+      <div className="overflow-hidden rounded-2xl border border-line bg-[#0c0709]">
         <canvas ref={ref} width={420} height={180} className="block w-full h-44" />
       </div>
       <p className="font-mono text-[10.5px] text-subtle">

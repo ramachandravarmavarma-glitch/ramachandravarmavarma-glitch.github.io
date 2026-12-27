@@ -65,12 +65,12 @@ export function Hero({ onDownloadResumeClick }) {
       <motion.div
         aria-hidden="true"
         style={{ y: orbParallaxY }}
-        className="pointer-events-none absolute -left-24 top-20 h-72 w-72 rounded-full bg-emerald-500/18 blur-[110px] animate-pulse-slow"
+        className="pointer-events-none absolute -left-24 top-20 h-72 w-72 rounded-full bg-rose-500/18 blur-[110px] animate-pulse-slow"
       />
       <motion.div
         aria-hidden="true"
         style={{ y: cardParallaxY }}
-        className="pointer-events-none absolute -right-24 bottom-12 h-80 w-80 rounded-full bg-amber-500/16 blur-[120px] animate-pulse-slow"
+        className="pointer-events-none absolute -right-24 bottom-12 h-80 w-80 rounded-full bg-orange-500/16 blur-[120px] animate-pulse-slow"
       />
 
       <div className="relative mx-auto grid max-w-7xl gap-12 px-5 sm:px-8 lg:grid-cols-12 lg:items-center w-full">
@@ -196,29 +196,29 @@ export function Hero({ onDownloadResumeClick }) {
               aria-hidden="true"
               animate={{ rotate: 360 }}
               transition={{ repeat: Infinity, duration: 28, ease: 'linear' }}
-              className="absolute -inset-3 rounded-[2.2rem] bg-gradient-to-tr from-emerald-500/35 via-transparent to-amber-500/32 blur-2xl opacity-75"
+              className="absolute -inset-3 rounded-[2.2rem] bg-gradient-to-tr from-rose-500/35 via-transparent to-orange-500/32 blur-2xl opacity-75"
             />
 
             <DraftFrame label="Portrait" size="Rama · 2028">
               <TiltCard maxTilt={5} className="rounded-[2rem]">
                 <div className="glass-card relative overflow-hidden rounded-[2rem] p-5 sm:p-6">
-              <div className="relative overflow-hidden rounded-2xl border border-line bg-[#070d1f] aspect-square">
+              <div className="relative overflow-hidden rounded-2xl border border-line bg-[#090607] aspect-square">
                 <img
                   src={profile.photo.src}
                   alt={profile.photo.alt}
                   className="h-full w-full object-cover object-top"
                 />
-                <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#050811] via-[#050811]/75 to-transparent px-4 pb-4 pt-12">
+                <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#090607] via-[#090607]/75 to-transparent px-4 pb-4 pt-12">
                   <div className="flex items-center justify-between gap-2">
                     <div>
                       <p className="font-display text-sm font-semibold text-white">
                         {profile.fullName}
                       </p>
-                      <p className="font-mono text-[11px] text-sky-300">
+                      <p className="font-mono text-[11px] text-rose-200">
                         {profile.college} · {profile.graduationYear}
                       </p>
                     </div>
-                    <span className="inline-flex items-center gap-1 rounded-full border border-sky-400/35 bg-sky-500/15 px-2.5 py-1 font-mono text-[10px] text-sky-200 backdrop-blur-md">
+                    <span className="inline-flex items-center gap-1 rounded-full border border-rose-400/40 bg-rose-500/15 px-2.5 py-1 font-mono text-[10px] text-rose-200 backdrop-blur-md">
                       <Sparkles className="h-3 w-3" />
                       AI &amp; ML
                     </span>

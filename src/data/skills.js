@@ -8,7 +8,7 @@ export const skillGroups = [
     title: 'Programming Languages',
     subtitle: 'Core languages used across coursework & projects',
     icon: 'Code2',
-    accent: 'from-emerald-400 to-teal-600',
+    accent: 'from-rose-400 to-pink-600',
     skills: [
       { name: 'Python', level: 'Intermediate', note: 'Flask apps, scripts, ML workflows' },
       { name: 'C', level: 'Beginner–Intermediate', note: 'Foundations, loops, memory basics' },
@@ -22,7 +22,7 @@ export const skillGroups = [
     title: 'AI & Machine Learning',
     subtitle: 'Concepts & libraries explored in academic & internship builds',
     icon: 'BrainCircuit',
-    accent: 'from-teal-400 to-emerald-600',
+    accent: 'from-pink-400 to-rose-600',
     skills: [
       { name: 'Machine Learning', level: 'Beginner–Intermediate', note: 'Regression, classification, evaluation' },
       { name: 'Artificial Intelligence', level: 'Beginner–Intermediate', note: 'Concept learning, LLM API integration' },
@@ -36,7 +36,7 @@ export const skillGroups = [
     title: 'Data Science',
     subtitle: 'Preparing, analyzing, and visualizing structured datasets',
     icon: 'BarChart3',
-    accent: 'from-amber-400 to-orange-600',
+    accent: 'from-orange-400 to-orange-600',
     skills: [
       { name: 'NumPy', level: 'Beginner–Intermediate', note: 'Arrays, numerical computations' },
       { name: 'Pandas', level: 'Beginner–Intermediate', note: 'CSV cleaning, transformations, exports' },
@@ -49,7 +49,7 @@ export const skillGroups = [
     title: 'Web Development',
     subtitle: 'Building responsive frontends & Flask-powered backends',
     icon: 'Globe',
-    accent: 'from-emerald-500 to-amber-500',
+    accent: 'from-rose-500 to-orange-500',
     skills: [
       { name: 'HTML', level: 'Intermediate', note: 'Semantic markup & Jinja templates' },
       { name: 'CSS', level: 'Intermediate', note: 'Responsive layouts, dark glass UI' },
@@ -63,7 +63,7 @@ export const skillGroups = [
     title: 'Tools & Technologies',
     subtitle: 'Supporting tools used to store, test, and ship projects',
     icon: 'Wrench',
-    accent: 'from-amber-500 to-teal-600',
+    accent: 'from-orange-500 to-pink-600',
     skills: [
       { name: 'Git & GitHub', level: 'Beginner–Intermediate', note: 'Version control & repo publishing' },
       { name: 'SQLite & SQLAlchemy', level: 'Beginner–Intermediate', note: 'ORM models & local persistence' },

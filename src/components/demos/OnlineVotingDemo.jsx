@@ -57,11 +57,11 @@ export function OnlineVotingDemo() {
             key={c.id}
             type="button"
             onClick={() => cast(c.id)}
-            className="rounded-xl border border-line bg-surface p-3 text-left hover:border-emerald-400/55 transition-colors"
+            className="rounded-xl border border-line bg-surface p-3 text-left hover:border-rose-400/55 transition-colors"
           >
             <p className="text-xs font-bold text-ink">{c.name}</p>
             <p className="font-mono text-[10px] text-subtle">{c.party}</p>
-            <span className="mt-2 inline-block rounded-lg bg-emerald-500/15 px-2.5 py-1 font-mono text-[10.5px] font-semibold text-emerald-300">
+            <span className="mt-2 inline-block rounded-lg bg-rose-500/15 px-2.5 py-1 font-mono text-[10.5px] font-semibold text-rose-300">
               Vote ({tally[c.id]})
             </span>
           </button>
@@ -73,7 +73,7 @@ export function OnlineVotingDemo() {
           msg.type === 'ok'
             ? 'border-emerald-400/40 bg-emerald-500/10 text-emerald-300'
             : msg.type === 'err'
-              ? 'border-amber-400/45 bg-amber-500/10 text-amber-300'
+              ? 'border-orange-400/45 bg-orange-500/10 text-orange-300'
               : 'border-line bg-surface text-muted'
         }`}
       >
@@ -88,12 +88,12 @@ export function OnlineVotingDemo() {
             <div key={c.id} className="text-[11px] font-mono">
               <div className="flex justify-between mb-0.5">
                 <span className="text-ink">{c.name}</span>
-                <span className="text-emerald-400">{tally[c.id]} ({pct.toFixed(0)}%)</span>
+                <span className="text-rose-400">{tally[c.id]} ({pct.toFixed(0)}%)</span>
               </div>
               <div className="h-1.5 rounded-full bg-surface-elevated overflow-hidden">
                 <div
                   style={{ width: `${pct.toFixed(1)}%` }}
-                  className="h-full rounded-full bg-gradient-to-r from-emerald-400 to-amber-400 transition-all duration-300"
+                  className="h-full rounded-full bg-gradient-to-r from-rose-400 to-orange-400 transition-all duration-300"
                 />
               </div>
             </div>

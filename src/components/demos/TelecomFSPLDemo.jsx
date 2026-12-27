@@ -56,7 +56,7 @@ export function TelecomFSPLDemo() {
             }}
             className={`rounded-xl px-2.5 py-1.5 font-mono text-[11px] font-medium transition-colors ${
               freqMHz === preset.freqMHz
-                ? 'bg-gradient-to-r from-emerald-600 to-amber-600 text-white'
+                ? 'bg-gradient-to-r from-rose-600 to-orange-600 text-white'
                 : 'border border-line bg-surface text-muted hover:text-ink'
             }`}
           >
@@ -78,7 +78,7 @@ export function TelecomFSPLDemo() {
             step={100}
             value={freqMHz}
             onChange={(e) => setFreqMHz(Number(e.target.value))}
-            className="mt-2 w-full accent-sky-400"
+            className="mt-2 w-full accent-rose-400"
           />
         </label>
         <label className="rounded-xl border border-line bg-surface p-3">
@@ -93,7 +93,7 @@ export function TelecomFSPLDemo() {
             step={0.1}
             value={distKm}
             onChange={(e) => setDistKm(Number(e.target.value))}
-            className="mt-2 w-full accent-purple-400"
+            className="mt-2 w-full accent-orange-400"
           />
         </label>
         <label className="rounded-xl border border-line bg-surface p-3">
@@ -107,7 +107,7 @@ export function TelecomFSPLDemo() {
             max={46}
             value={txDbm}
             onChange={(e) => setTxDbm(Number(e.target.value))}
-            className="mt-2 w-full accent-cyan-400"
+            className="mt-2 w-full accent-pink-400"
           />
         </label>
       </div>
@@ -117,9 +117,9 @@ export function TelecomFSPLDemo() {
         <svg viewBox="0 0 420 116" className="w-full h-28" role="img" aria-label="Attenuated radio signal envelope">
           <defs>
             <linearGradient id="waveGrad" x1="0" y1="0" x2="1" y2="0">
-              <stop offset="0%" stopColor="#10b981" />
-              <stop offset="50%" stopColor="#2dd4bf" />
-              <stop offset="100%" stopColor="#f59e0b" />
+              <stop offset="0%" stopColor="#f43f5e" />
+              <stop offset="50%" stopColor="#fda4af" />
+              <stop offset="100%" stopColor="#f97316" />
             </linearGradient>
           </defs>
           <line x1="0" y1="58" x2="420" y2="58" stroke="rgba(148,163,184,0.18)" strokeDasharray="4 4" />

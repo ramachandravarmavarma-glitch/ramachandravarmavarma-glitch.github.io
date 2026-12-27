@@ -41,8 +41,8 @@ export function VictusAIDemo() {
         ))}
       </div>
 
-      <div className="flex items-center gap-2 rounded-xl border border-line bg-[#060908] px-3 py-2.5">
-        <Terminal className="h-4 w-4 text-emerald-400 shrink-0" />
+      <div className="flex items-center gap-2 rounded-xl border border-line bg-[#0b0708] px-3 py-2.5">
+        <Terminal className="h-4 w-4 text-rose-400 shrink-0" />
         <input
           type="text"
           value={text}
@@ -53,7 +53,7 @@ export function VictusAIDemo() {
 
       <div className="rounded-2xl border border-line bg-surface p-4 flex items-start gap-3">
         {res.risk === 'HIGH' ? (
-          <ShieldAlert className="h-5 w-5 text-amber-400 shrink-0 mt-0.5" />
+          <ShieldAlert className="h-5 w-5 text-orange-400 shrink-0 mt-0.5" />
         ) : (
           <ShieldCheck className="h-5 w-5 text-emerald-400 shrink-0 mt-0.5" />
         )}

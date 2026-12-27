@@ -111,7 +111,7 @@ export function SentimentIQDemo() {
             <motion.span
               animate={{ left: `${polarityPct}%` }}
               transition={{ type: 'spring', stiffness: 280, damping: 24 }}
-              className="absolute top-1/2 h-4 w-4 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white bg-[#050811] shadow-lg"
+              className="absolute top-1/2 h-4 w-4 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white bg-[#090607] shadow-lg"
             />
           </div>
         </div>
@@ -125,7 +125,7 @@ export function SentimentIQDemo() {
             <motion.span
               animate={{ left: `${subjPct}%` }}
               transition={{ type: 'spring', stiffness: 280, damping: 24 }}
-              className="absolute top-1/2 h-4 w-4 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white bg-[#050811] shadow-lg"
+              className="absolute top-1/2 h-4 w-4 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white bg-[#090607] shadow-lg"
             />
           </div>
         </div>

@@ -63,7 +63,7 @@ export function Resume({ triggerFeedback }) {
           <div className="glass-card relative overflow-hidden rounded-3xl p-6 sm:p-10">
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute -right-20 -top-20 h-64 w-64 rounded-full bg-amber-500/18 blur-[90px]"
+              className="pointer-events-none absolute -right-20 -top-20 h-64 w-64 rounded-full bg-orange-500/18 blur-[90px]"
             />
             <div className="relative grid gap-8 lg:grid-cols-12 lg:items-center">
               <div className="lg:col-span-7 space-y-4">

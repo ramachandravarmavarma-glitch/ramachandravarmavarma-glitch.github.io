@@ -60,10 +60,10 @@ export function ParticleBackdrop({ theme = 'dark' }) {
     document.addEventListener('mouseleave', onLeave);
 
     const isDark = theme === 'dark';
-    const blueDot = isDark ? 'rgba(16, 185, 129, 0.56)' : 'rgba(4, 120, 87, 0.34)';
-    const purpleDot = isDark ? 'rgba(245, 158, 11, 0.48)' : 'rgba(180, 83, 9, 0.3)';
-    const lineRgb = isDark ? '45, 212, 191' : '15, 118, 110';
-    const linkRgb = isDark ? '245, 158, 11' : '180, 83, 9';
+    const blueDot = isDark ? 'rgba(244, 63, 94, 0.56)' : 'rgba(190, 18, 60, 0.34)';
+    const purpleDot = isDark ? 'rgba(249, 115, 22, 0.48)' : 'rgba(194, 65, 12, 0.3)';
+    const lineRgb = isDark ? '244, 63, 94' : '190, 18, 60';
+    const linkRgb = isDark ? '249, 115, 22' : '194, 65, 12';
 
     const draw = () => {
       ctx.clearRect(0, 0, width, height);

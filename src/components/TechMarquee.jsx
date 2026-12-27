@@ -35,7 +35,7 @@ export function TechMarquee({ items = DEFAULT_ITEMS, reverse = false }) {
             <span className="font-condensed text-2xl sm:text-3xl font-extrabold italic tracking-wide text-ink/90 uppercase">
               {item}
             </span>
-            <span className="h-2.5 w-2.5 rotate-45 bg-gradient-to-tr from-emerald-400 to-amber-400 shadow-glow shrink-0" />
+            <span className="h-2.5 w-2.5 rotate-45 bg-gradient-to-tr from-rose-400 to-orange-400 shadow-glow shrink-0" />
           </div>
         ))}
       </div>

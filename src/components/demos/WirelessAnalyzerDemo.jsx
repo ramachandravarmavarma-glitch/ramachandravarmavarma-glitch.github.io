@@ -44,7 +44,7 @@ export function WirelessAnalyzerDemo() {
               max={100}
               value={weights[key]}
               onChange={(e) => setWeights((prev) => ({ ...prev, [key]: Number(e.target.value) }))}
-              className="mt-1.5 w-full accent-emerald-400"
+              className="mt-1.5 w-full accent-rose-400"
             />
           </label>
         ))}
@@ -58,7 +58,7 @@ export function WirelessAnalyzerDemo() {
                 <span className="font-mono text-subtle mr-2">#{idx + 1}</span>
                 {item.name}
               </span>
-              <span className={`font-mono font-bold ${idx === 0 ? 'text-amber-400' : 'text-emerald-400'}`}>
+              <span className={`font-mono font-bold ${idx === 0 ? 'text-orange-400' : 'text-rose-400'}`}>
                 {item.score.toFixed(1)}
               </span>
             </div>
@@ -67,7 +67,7 @@ export function WirelessAnalyzerDemo() {
                 animate={{ width: `${item.score}%` }}
                 transition={{ type: 'spring', stiffness: 260, damping: 26 }}
                 className={`h-full rounded-full ${
-                  idx === 0 ? 'bg-gradient-to-r from-emerald-400 to-amber-400' : 'bg-emerald-500/70'
+                  idx === 0 ? 'bg-gradient-to-r from-rose-400 to-orange-400' : 'bg-rose-500/70'
                 }`}
               />
             </div>

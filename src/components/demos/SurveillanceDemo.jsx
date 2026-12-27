@@ -46,10 +46,10 @@ export function SurveillanceDemo() {
         const inZone = zoneActive && t.x > zone.x && t.x < zone.x + zone.w && t.y > zone.y && t.y < zone.y + zone.h;
         if (inZone) anyInside = true;
 
-        ctx.strokeStyle = inZone ? '#f59e0b' : '#10b981';
+        ctx.strokeStyle = inZone ? '#f97316' : '#f43f5e';
         ctx.lineWidth = 1.6;
         ctx.strokeRect(t.x - 14, t.y - 14, 28, 28);
-        ctx.fillStyle = inZone ? '#fbbf24' : '#34d399';
+        ctx.fillStyle = inZone ? '#fb923c' : '#fb7185';
         ctx.beginPath();
         ctx.arc(t.x, t.y, 3, 0, Math.PI * 2);
         ctx.fill();
@@ -58,13 +58,13 @@ export function SurveillanceDemo() {
       });
 
       if (zoneActive) {
-        ctx.strokeStyle = anyInside ? '#f59e0b' : '#2dd4bf';
+        ctx.strokeStyle = anyInside ? '#f97316' : '#fda4af';
         ctx.fillStyle = anyInside ? 'rgba(245,158,11,0.14)' : 'rgba(45,212,191,0.08)';
         ctx.setLineDash([6, 4]);
         ctx.fillRect(zone.x, zone.y, zone.w, zone.h);
         ctx.strokeRect(zone.x, zone.y, zone.w, zone.h);
         ctx.setLineDash([]);
-        ctx.fillStyle = anyInside ? '#fbbf24' : '#5eead4';
+        ctx.fillStyle = anyInside ? '#fb923c' : '#fecdd3';
         ctx.font = '10px IBM Plex Mono, monospace';
         ctx.fillText(anyInside ? 'RESTRICTED · BREACH' : 'RESTRICTED ZONE', zone.x + 8, zone.y + 15);
       }
@@ -91,7 +91,7 @@ export function SurveillanceDemo() {
           onClick={() => setZoneActive((z) => !z)}
           className={`inline-flex items-center gap-1.5 rounded-xl border px-3 py-1.5 font-mono text-xs transition-colors ${
             zoneActive
-              ? 'border-amber-400/50 bg-amber-500/15 text-amber-300'
+              ? 'border-orange-400/50 bg-orange-500/15 text-orange-300'
               : 'border-line bg-surface text-muted'
           }`}
         >
@@ -99,11 +99,11 @@ export function SurveillanceDemo() {
           Zone Rule: {zoneActive ? 'Armed' : 'Paused'}
         </button>
         <span className="font-mono text-[11px] text-muted">
-          Simulated Events: <strong className="text-amber-400">{breaches}</strong>
+          Simulated Events: <strong className="text-orange-400">{breaches}</strong>
         </span>
       </div>
 
-      <div className="overflow-hidden rounded-2xl border border-line bg-[#060a09]">
+      <div className="overflow-hidden rounded-2xl border border-line bg-[#0c0709]">
         <canvas ref={canvasRef} width={480} height={190} className="block w-full h-44" />
       </div>
 

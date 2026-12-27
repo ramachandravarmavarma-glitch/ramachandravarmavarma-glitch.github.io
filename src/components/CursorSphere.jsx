@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion';
 
-const COLORS = ['#10b981', '#34d399', '#2dd4bf', '#f59e0b', '#fbbf24', '#fb923c', '#a78bfa', '#f43f5e', '#38bdf8'];
+const COLORS = ['#f43f5e', '#fb7185', '#fda4af', '#f97316', '#fb923c', '#e11d48', '#fcd34d', '#faf6f5', '#f472b6'];
 
 /**
  * 3D-projected rotating globe composed of glowing colorful cursor arrowheads

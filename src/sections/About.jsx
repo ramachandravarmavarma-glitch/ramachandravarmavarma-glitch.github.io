@@ -106,7 +106,7 @@ export function About() {
                       key={interest.name}
                       className="flex items-start gap-3 rounded-2xl border border-line bg-surface-elevated p-3.5 hover:border-accent-blue/45 transition-colors"
                     >
-                      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-emerald-500/15 to-amber-500/20 text-accent-emerald border border-accent-emerald/25">
+                      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-rose-500/15 to-orange-500/20 text-accent-emerald border border-accent-emerald/25">
                         <Icon className="h-4 w-4" />
                       </span>
                       <div className="min-w-0">

@@ -68,25 +68,25 @@ export function TravelIQDemo() {
         </select>
         <label className="rounded-xl border border-line bg-surface px-2.5 py-1.5 font-mono text-[10px] text-subtle">
           Nights: <strong className="text-ink">{nights}</strong>
-          <input type="range" min={1} max={7} value={nights} onChange={(e) => setNights(Number(e.target.value))} className="w-full accent-emerald-400" />
+          <input type="range" min={1} max={7} value={nights} onChange={(e) => setNights(Number(e.target.value))} className="w-full accent-rose-400" />
         </label>
         <label className="rounded-xl border border-line bg-surface px-2.5 py-1.5 font-mono text-[10px] text-subtle">
           Budget: <strong className="text-ink">₹{budget.toLocaleString('en-IN')}</strong>
-          <input type="range" min={4000} max={30000} step={1000} value={budget} onChange={(e) => setBudget(Number(e.target.value))} className="w-full accent-amber-400" />
+          <input type="range" min={4000} max={30000} step={1000} value={budget} onChange={(e) => setBudget(Number(e.target.value))} className="w-full accent-orange-400" />
         </label>
         <label className="rounded-xl border border-line bg-surface px-2.5 py-1.5 font-mono text-[10px] text-subtle">
           Price vs Rating: <strong className="text-ink">{wPrice}/{wRating}</strong>
-          <input type="range" min={10} max={90} value={wPrice} onChange={(e) => { const v = Number(e.target.value); setWPrice(v); setWRating(100 - v); }} className="w-full accent-teal-400" />
+          <input type="range" min={10} max={90} value={wPrice} onChange={(e) => { const v = Number(e.target.value); setWPrice(v); setWRating(100 - v); }} className="w-full accent-pink-400" />
         </label>
       </div>
 
-      <div className="rounded-2xl border border-emerald-400/35 bg-surface p-3.5 flex flex-wrap items-center justify-between gap-2">
+      <div className="rounded-2xl border border-rose-400/35 bg-surface p-3.5 flex flex-wrap items-center justify-between gap-2">
         <div>
           <p className="font-mono text-[10px] uppercase text-subtle">Best Supplier Match</p>
-          <p className="font-display text-lg font-bold text-emerald-400">{best.hotel} <span className="font-mono text-xs text-amber-300">via {best.supplier}</span></p>
+          <p className="font-display text-lg font-bold text-rose-400">{best.hotel} <span className="font-mono text-xs text-orange-300">via {best.supplier}</span></p>
           <p className="font-mono text-[11px] text-muted">₹{best.total.toLocaleString('en-IN')} for {nights} nights · {best.rating}★ · {best.dist} km</p>
         </div>
-        <span className="rounded-full border border-emerald-400/40 bg-emerald-500/15 px-3 py-1 font-mono text-xs font-bold text-emerald-300">
+        <span className="rounded-full border border-rose-400/40 bg-rose-500/15 px-3 py-1 font-mono text-xs font-bold text-rose-300">
           Score {best.score.toFixed(1)}
         </span>
       </div>
@@ -98,7 +98,7 @@ export function TravelIQDemo() {
           </thead>
           <tbody>
             {ranked.map((r, i) => (
-              <tr key={`${r.hotel}-${r.supplier}`} className={`border-b border-line/50 last:border-0 ${i === 0 ? 'text-emerald-300' : 'text-muted'}`}>
+              <tr key={`${r.hotel}-${r.supplier}`} className={`border-b border-line/50 last:border-0 ${i === 0 ? 'text-rose-300' : 'text-muted'}`}>
                 <td className="p-2">{r.hotel}</td>
                 <td className="p-2">{r.supplier}</td>
                 <td className="p-2">₹{r.total.toLocaleString('en-IN')}{r.ok ? '' : ' (Over)'}</td>

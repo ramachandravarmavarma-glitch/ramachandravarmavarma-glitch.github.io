@@ -149,7 +149,7 @@ export function Contact() {
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <div className="grid gap-8 lg:grid-cols-12 lg:items-center mb-10">
           <div className="lg:col-span-7">
-            <p className="font-mono text-xs uppercase tracking-[0.26em] text-amber-400 mb-3">
+            <p className="font-mono text-xs uppercase tracking-[0.26em] text-orange-400 mb-3">
               08 · Contact
             </p>
             <h2 className="font-condensed text-5xl sm:text-6xl lg:text-7xl font-extrabold italic uppercase leading-[0.9] tracking-tight">
@@ -182,7 +182,7 @@ export function Contact() {
                   href={`mailto:${profile.contact.email}`}
                   className="flex items-center gap-3.5 rounded-2xl border border-line bg-surface-elevated p-4 hover:border-accent-blue/50 transition-colors"
                 >
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-sky-500/15 text-accent-blue">
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-rose-500/15 text-accent-crimson">
                     <Mail className="h-4 w-4" />
                   </span>
                   <div className="min-w-0">
@@ -201,11 +201,11 @@ export function Contact() {
                   rel="noopener noreferrer"
                   className="flex items-center gap-3.5 rounded-2xl border border-line bg-surface-elevated p-4 hover:border-accent-blue/50 transition-colors"
                 >
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-purple-500/15 text-accent-purple">
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-orange-500/15 text-accent-coral">
                     <Github className="h-4 w-4" />
                   </span>
                   <div className="min-w-0">
-                    <p className="font-mono text-[10.5px] uppercase tracking-wider text-emerald-400">
+                    <p className="font-mono text-[10.5px] uppercase tracking-wider text-rose-400">
                       GitHub (Verified)
                     </p>
                     <p className="text-sm font-medium text-ink truncate">
@@ -220,7 +220,7 @@ export function Contact() {
                   rel="noopener noreferrer"
                   className="flex items-center gap-3.5 rounded-2xl border border-line bg-surface-elevated p-4 hover:border-accent-blue/50 transition-colors"
                 >
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-indigo-500/15 text-indigo-400">
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-rose-500/15 text-rose-400">
                     <Linkedin className="h-4 w-4" />
                   </span>
                   <div className="min-w-0">
@@ -234,7 +234,7 @@ export function Contact() {
                 </a>
 
                 <div className="flex items-center gap-3.5 rounded-2xl border border-line bg-surface-elevated p-4">
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-cyan-500/15 text-accent-cyan">
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-pink-500/15 text-accent-silver">
                     <MapPin className="h-4 w-4" />
                   </span>
                   <div>
@@ -270,11 +270,11 @@ export function Contact() {
                     aria-invalid={Boolean(errors.name)}
                     aria-describedby={errors.name ? 'contact-name-error' : undefined}
                     className={`w-full rounded-xl border bg-surface-elevated px-4 py-3 text-sm text-ink placeholder:text-subtle focus:outline-none transition-colors ${
-                      errors.name ? 'border-rose-500/80' : 'border-line focus:border-accent-blue'
+                      errors.name ? 'border-amber-400/85' : 'border-line focus:border-accent-crimson'
                     }`}
                   />
                   {errors.name ? (
-                    <p id="contact-name-error" role="alert" className="mt-1.5 text-xs text-rose-400">
+                    <p id="contact-name-error" role="alert" className="mt-1.5 text-xs text-amber-400">
                       {errors.name}
                     </p>
                   ) : null}
@@ -294,11 +294,11 @@ export function Contact() {
                     aria-invalid={Boolean(errors.email)}
                     aria-describedby={errors.email ? 'contact-email-error' : undefined}
                     className={`w-full rounded-xl border bg-surface-elevated px-4 py-3 text-sm text-ink placeholder:text-subtle focus:outline-none transition-colors ${
-                      errors.email ? 'border-rose-500/80' : 'border-line focus:border-accent-blue'
+                      errors.email ? 'border-amber-400/85' : 'border-line focus:border-accent-crimson'
                     }`}
                   />
                   {errors.email ? (
-                    <p id="contact-email-error" role="alert" className="mt-1.5 text-xs text-rose-400">
+                    <p id="contact-email-error" role="alert" className="mt-1.5 text-xs text-amber-400">
                       {errors.email}
                     </p>
                   ) : null}
@@ -319,11 +319,11 @@ export function Contact() {
                   aria-invalid={Boolean(errors.subject)}
                   aria-describedby={errors.subject ? 'contact-subject-error' : undefined}
                   className={`w-full rounded-xl border bg-surface-elevated px-4 py-3 text-sm text-ink placeholder:text-subtle focus:outline-none transition-colors ${
-                    errors.subject ? 'border-rose-500/80' : 'border-line focus:border-accent-blue'
+                    errors.subject ? 'border-amber-400/85' : 'border-line focus:border-accent-crimson'
                   }`}
                 />
                 {errors.subject ? (
-                  <p id="contact-subject-error" role="alert" className="mt-1.5 text-xs text-rose-400">
+                  <p id="contact-subject-error" role="alert" className="mt-1.5 text-xs text-amber-400">
                     {errors.subject}
                   </p>
                 ) : null}
@@ -348,11 +348,11 @@ export function Contact() {
                   aria-invalid={Boolean(errors.message)}
                   aria-describedby={errors.message ? 'contact-message-error' : undefined}
                   className={`w-full resize-y rounded-xl border bg-surface-elevated px-4 py-3 text-sm text-ink placeholder:text-subtle focus:outline-none transition-colors ${
-                    errors.message ? 'border-rose-500/80' : 'border-line focus:border-accent-blue'
+                    errors.message ? 'border-amber-400/85' : 'border-line focus:border-accent-crimson'
                   }`}
                 />
                 {errors.message ? (
-                  <p id="contact-message-error" role="alert" className="mt-1.5 text-xs text-rose-400">
+                  <p id="contact-message-error" role="alert" className="mt-1.5 text-xs text-amber-400">
                     {errors.message}
                   </p>
                 ) : null}
@@ -367,8 +367,8 @@ export function Contact() {
                     status.type === 'success'
                       ? 'border-emerald-400/40 bg-emerald-500/10 text-emerald-300'
                       : status.type === 'error'
-                        ? 'border-rose-400/40 bg-rose-500/10 text-rose-300'
-                        : 'border-sky-400/40 bg-sky-500/10 text-sky-300'
+                        ? 'border-amber-400/45 bg-amber-500/10 text-amber-300'
+                        : 'border-orange-400/40 bg-orange-500/10 text-orange-300'
                   }`}
                 >
                   {status.type === 'success' ? (

@@ -59,7 +59,7 @@ export function MaxAIDemo() {
               onClick={() => setPersona(p)}
               className={`rounded-xl px-2.5 py-1 font-mono text-[10.5px] transition-colors ${
                 persona.id === p.id
-                  ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-400/50'
+                  ? 'bg-rose-500/20 text-rose-300 border border-rose-400/50'
                   : 'border border-line bg-surface text-muted hover:text-ink'
               }`}
             >
@@ -72,7 +72,7 @@ export function MaxAIDemo() {
           onClick={() => setSearchOn((v) => !v)}
           className={`inline-flex items-center gap-1.5 rounded-xl border px-2.5 py-1 font-mono text-[10.5px] transition-colors ${
             searchOn
-              ? 'border-amber-400/50 bg-amber-500/15 text-amber-300'
+              ? 'border-orange-400/50 bg-orange-500/15 text-orange-300'
               : 'border-line bg-surface text-muted'
           }`}
         >
@@ -81,7 +81,7 @@ export function MaxAIDemo() {
         </button>
       </div>
 
-      <div className="h-44 overflow-y-auto rounded-2xl border border-line bg-[#060908] p-3 space-y-2.5">
+      <div className="h-44 overflow-y-auto rounded-2xl border border-line bg-[#0b0708] p-3 space-y-2.5">
         {messages.map((m, i) => (
           <motion.div
             key={i}
@@ -89,12 +89,12 @@ export function MaxAIDemo() {
             animate={{ opacity: 1, y: 0 }}
             className={`max-w-[88%] rounded-2xl px-3.5 py-2 text-xs leading-relaxed ${
               m.role === 'user'
-                ? 'ml-auto bg-emerald-600/25 border border-emerald-400/35 text-emerald-100'
+                ? 'ml-auto bg-rose-600/25 border border-rose-400/35 text-rose-100'
                 : 'bg-surface-elevated border border-line text-muted'
             }`}
           >
             {m.role === 'ai' ? (
-              <span className="mb-0.5 flex items-center gap-1 font-mono text-[9.5px] uppercase text-amber-400">
+              <span className="mb-0.5 flex items-center gap-1 font-mono text-[9.5px] uppercase text-orange-400">
                 <Sparkles className="h-2.5 w-2.5" />
                 {m.persona}
               </span>

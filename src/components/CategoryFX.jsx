@@ -6,43 +6,43 @@ import { AnimatePresence, motion } from 'framer-motion';
 export const CATEGORY_FX_META = {
   All: {
     label: 'Ambient Constellation',
-    accent: 'text-emerald-400 border-emerald-400/35 bg-emerald-500/10',
-    tint: 'from-emerald-500/10 via-transparent to-amber-500/10',
+    accent: 'text-rose-400 border-rose-400/35 bg-rose-500/10',
+    tint: 'from-rose-500/10 via-transparent to-orange-500/10',
   },
   'AI & ML': {
     label: 'Neural Pulse Matrix',
-    accent: 'text-emerald-300 border-emerald-400/45 bg-emerald-500/15',
-    tint: 'from-emerald-500/20 via-teal-500/10 to-amber-500/10',
+    accent: 'text-rose-300 border-rose-400/45 bg-rose-500/15',
+    tint: 'from-rose-500/20 via-pink-500/10 to-orange-500/10',
   },
   'Full-Stack': {
     label: 'Blueprint Grid Drift',
-    accent: 'text-amber-300 border-amber-400/45 bg-amber-500/15',
-    tint: 'from-amber-500/15 via-transparent to-emerald-500/15',
+    accent: 'text-orange-300 border-orange-400/45 bg-orange-500/15',
+    tint: 'from-orange-500/15 via-transparent to-rose-500/15',
   },
   'Computer Vision': {
     label: 'HUD Optical Scanner',
-    accent: 'text-teal-300 border-teal-400/45 bg-teal-500/15',
-    tint: 'from-teal-500/18 via-transparent to-emerald-500/12',
+    accent: 'text-pink-300 border-pink-400/45 bg-pink-500/15',
+    tint: 'from-pink-500/18 via-transparent to-rose-500/12',
   },
   'Data Science': {
     label: 'Telemetry Wave Stream',
-    accent: 'text-emerald-300 border-teal-400/45 bg-emerald-500/15',
-    tint: 'from-teal-500/18 via-emerald-500/10 to-amber-500/12',
+    accent: 'text-rose-300 border-pink-400/45 bg-rose-500/15',
+    tint: 'from-pink-500/18 via-rose-500/10 to-orange-500/12',
   },
   'Web Apps': {
     label: 'Chromatic Ribbon Flow',
-    accent: 'text-amber-300 border-amber-400/45 bg-amber-500/15',
-    tint: 'from-amber-500/18 via-emerald-500/10 to-teal-500/15',
+    accent: 'text-orange-300 border-orange-400/45 bg-orange-500/15',
+    tint: 'from-orange-500/18 via-rose-500/10 to-pink-500/15',
   },
   'Academic & DSA': {
     label: 'Algorithm Token Rain',
-    accent: 'text-emerald-300 border-emerald-400/45 bg-emerald-500/15',
-    tint: 'from-emerald-500/16 via-transparent to-amber-500/12',
+    accent: 'text-rose-300 border-rose-400/45 bg-rose-500/15',
+    tint: 'from-rose-500/16 via-transparent to-orange-500/12',
   },
   'Source Pending': {
     label: 'Drafting Wireframe Mode',
-    accent: 'text-amber-300 border-amber-400/50 bg-amber-500/15',
-    tint: 'from-amber-500/18 via-transparent to-orange-500/10',
+    accent: 'text-orange-300 border-orange-400/50 bg-orange-500/15',
+    tint: 'from-orange-500/18 via-transparent to-orange-500/10',
   },
 };
 
@@ -143,11 +143,11 @@ export function CategoryFXStage({ category }) {
                 initial={{ scale: 0.25, opacity: 0.5 }}
                 animate={{ scale: 2.2, opacity: 0 }}
                 transition={{ repeat: Infinity, duration: 4.5, delay: i * 1.4, ease: 'easeOut' }}
-                className="absolute left-1/2 top-1/3 h-80 w-80 -translate-x-1/2 -translate-y-1/2 rounded-full border border-emerald-400/35"
+                className="absolute left-1/2 top-1/3 h-80 w-80 -translate-x-1/2 -translate-y-1/2 rounded-full border border-rose-400/35"
               />
             ))}
-            <div className="absolute right-[12%] top-[18%] h-44 w-44 rounded-full bg-emerald-500/20 blur-[90px]" />
-            <div className="absolute left-[10%] bottom-[15%] h-44 w-44 rounded-full bg-amber-500/15 blur-[90px]" />
+            <div className="absolute right-[12%] top-[18%] h-44 w-44 rounded-full bg-rose-500/20 blur-[90px]" />
+            <div className="absolute left-[10%] bottom-[15%] h-44 w-44 rounded-full bg-orange-500/15 blur-[90px]" />
           </motion.div>
         ) : null}
 
@@ -161,7 +161,7 @@ export function CategoryFXStage({ category }) {
             className="absolute inset-0 animate-grid-drift opacity-70"
             style={{
               backgroundImage:
-                'linear-gradient(to right, rgba(245,158,11,0.11) 1px, transparent 1px), linear-gradient(to bottom, rgba(16,185,129,0.1) 1px, transparent 1px)',
+                'linear-gradient(to right, rgba(249,115,22,0.12) 1px, transparent 1px), linear-gradient(to bottom, rgba(244,63,94,0.11) 1px, transparent 1px)',
               backgroundSize: '40px 40px',
             }}
           />
@@ -177,12 +177,12 @@ export function CategoryFXStage({ category }) {
             className="absolute inset-0"
           >
             {/* Sweeping optical laser scanline */}
-            <div className="animate-scanline absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-transparent via-teal-400 to-transparent shadow-[0_0_24px_rgba(45,212,191,0.85)]" />
+            <div className="animate-scanline absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-transparent via-pink-400 to-transparent shadow-[0_0_24px_rgba(244,63,94,0.85)]" />
             {/* Tactical HUD framing corners */}
-            <span className="absolute left-6 top-8 h-12 w-12 border-l-2 border-t-2 border-teal-400/50" />
-            <span className="absolute right-6 top-8 h-12 w-12 border-r-2 border-t-2 border-teal-400/50" />
-            <span className="absolute left-6 bottom-8 h-12 w-12 border-l-2 border-b-2 border-emerald-400/50" />
-            <span className="absolute right-6 bottom-8 h-12 w-12 border-r-2 border-b-2 border-emerald-400/50" />
+            <span className="absolute left-6 top-8 h-12 w-12 border-l-2 border-t-2 border-pink-400/50" />
+            <span className="absolute right-6 top-8 h-12 w-12 border-r-2 border-t-2 border-pink-400/50" />
+            <span className="absolute left-6 bottom-8 h-12 w-12 border-l-2 border-b-2 border-rose-400/50" />
+            <span className="absolute right-6 bottom-8 h-12 w-12 border-r-2 border-b-2 border-rose-400/50" />
           </motion.div>
         ) : null}
 
@@ -199,7 +199,7 @@ export function CategoryFXStage({ category }) {
               <motion.path
                 d="M0 140 Q180 60 360 130 T720 110 T1080 140 T1440 80"
                 fill="none"
-                stroke="#10b981"
+                stroke="#f43f5e"
                 strokeWidth="2.5"
                 initial={{ pathLength: 0 }}
                 animate={{ pathLength: 1 }}
@@ -208,7 +208,7 @@ export function CategoryFXStage({ category }) {
               <motion.path
                 d="M0 170 Q220 220 440 150 T900 170 T1440 130"
                 fill="none"
-                stroke="#f59e0b"
+                stroke="#f97316"
                 strokeWidth="1.8"
                 strokeDasharray="8 8"
                 initial={{ pathLength: 0 }}
@@ -228,8 +228,8 @@ export function CategoryFXStage({ category }) {
             transition={{ duration: 0.45 }}
             className="absolute inset-0"
           >
-            <div className="animate-ribbon-glide absolute -left-20 top-1/4 h-44 w-[130%] rounded-full bg-gradient-to-r from-emerald-500/15 via-teal-400/18 to-amber-500/18 blur-3xl" />
-            <div className="animate-ribbon-glide absolute -left-20 bottom-1/4 h-36 w-[125%] rounded-full bg-gradient-to-r from-amber-500/12 via-emerald-400/15 to-teal-500/15 blur-3xl" />
+            <div className="animate-ribbon-glide absolute -left-20 top-1/4 h-44 w-[130%] rounded-full bg-gradient-to-r from-rose-500/15 via-pink-400/18 to-orange-500/18 blur-3xl" />
+            <div className="animate-ribbon-glide absolute -left-20 bottom-1/4 h-36 w-[125%] rounded-full bg-gradient-to-r from-orange-500/12 via-rose-400/15 to-pink-500/15 blur-3xl" />
           </motion.div>
         ) : null}
 
@@ -245,7 +245,7 @@ export function CategoryFXStage({ category }) {
             {CODE_TOKENS.map((tok, i) => (
               <span
                 key={tok}
-                className="absolute font-mono text-xs text-emerald-400/35"
+                className="absolute font-mono text-xs text-rose-400/35"
                 style={{
                   left: `${(i * 8.3 + 4) % 94}%`,
                   top: `${(i * 19) % 80}%`,
@@ -268,7 +268,7 @@ export function CategoryFXStage({ category }) {
             className="absolute inset-0 opacity-60"
             style={{
               backgroundImage:
-                'repeating-linear-gradient(45deg, rgba(245,158,11,0.06) 0px, rgba(245,158,11,0.06) 2px, transparent 2px, transparent 26px)',
+                'repeating-linear-gradient(45deg, rgba(249,115,22,0.08) 0px, rgba(249,115,22,0.08) 2px, transparent 2px, transparent 26px)',
             }}
           />
         ) : null}

@@ -22,7 +22,7 @@ export function Education() {
           {/* Vertical glowing timeline line */}
           <div
             aria-hidden="true"
-            className="absolute bottom-2 left-2 sm:left-3.5 top-2 w-[2px] bg-gradient-to-b from-emerald-400 via-teal-500 to-amber-500 opacity-55"
+            className="absolute bottom-2 left-2 sm:left-3.5 top-2 w-[2px] bg-gradient-to-b from-rose-400 via-pink-500 to-orange-500 opacity-55"
           />
 
           <div className="space-y-8">
@@ -63,7 +63,7 @@ export function Education() {
                     </div>
 
                     {/* CGPA highlight card */}
-                    <div className="shrink-0 rounded-2xl border border-accent-emerald/35 bg-gradient-to-br from-emerald-500/15 to-amber-500/15 px-6 py-4 text-center">
+                    <div className="shrink-0 rounded-2xl border border-accent-emerald/35 bg-gradient-to-br from-rose-500/15 to-orange-500/15 px-6 py-4 text-center">
                       <p className="font-mono text-[11px] uppercase tracking-widest text-accent-blue">
                         {edu.scoreLabel}
                       </p>

@@ -34,7 +34,7 @@ export function JobPortalDemo() {
               type="button"
               onClick={() => setRole(r)}
               className={`rounded-lg px-3 py-1 font-mono text-[11px] capitalize transition-colors ${
-                role === r ? 'bg-emerald-600 text-white' : 'text-muted hover:text-ink'
+                role === r ? 'bg-rose-600 text-white' : 'text-muted hover:text-ink'
               }`}
             >
               {r}
@@ -47,7 +47,7 @@ export function JobPortalDemo() {
       </div>
 
       {role === 'employer' ? (
-        <form onSubmit={postJob} className="flex flex-wrap gap-2 rounded-xl border border-dashed border-amber-400/40 bg-surface p-2.5">
+        <form onSubmit={postJob} className="flex flex-wrap gap-2 rounded-xl border border-dashed border-orange-400/40 bg-surface p-2.5">
           <input
             type="text"
             value={newTitle}
@@ -74,7 +74,7 @@ export function JobPortalDemo() {
             <div key={job.id} className="flex items-center justify-between gap-3 rounded-xl border border-line bg-surface-elevated p-3">
               <div className="min-w-0">
                 <p className="text-xs font-bold text-ink flex items-center gap-1.5">
-                  <Briefcase className="h-3.5 w-3.5 text-emerald-400 shrink-0" />
+                  <Briefcase className="h-3.5 w-3.5 text-rose-400 shrink-0" />
                   <span className="truncate">{job.title}</span>
                 </p>
                 <p className="font-mono text-[10.5px] text-subtle mt-0.5">
@@ -88,14 +88,14 @@ export function JobPortalDemo() {
                   onClick={() => setApplied((prev) => [...prev, job.id])}
                   className={`shrink-0 rounded-lg px-3 py-1.5 text-[11px] font-semibold transition-colors ${
                     isApplied
-                      ? 'border border-emerald-400/40 bg-emerald-500/15 text-emerald-300 inline-flex items-center gap-1'
-                      : 'btn-ghost hover:border-emerald-400/50'
+                      ? 'border border-rose-400/40 bg-rose-500/15 text-rose-300 inline-flex items-center gap-1'
+                      : 'btn-ghost hover:border-rose-400/50'
                   }`}
                 >
                   {isApplied ? <><CheckCircle2 className="h-3 w-3" /> Applied</> : 'Apply'}
                 </button>
               ) : (
-                <span className="font-mono text-[10px] text-amber-400 shrink-0">Active</span>
+                <span className="font-mono text-[10px] text-orange-400 shrink-0">Active</span>
               )}
             </div>
           );

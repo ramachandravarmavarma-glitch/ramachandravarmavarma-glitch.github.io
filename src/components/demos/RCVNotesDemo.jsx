@@ -75,7 +75,7 @@ export function RCVNotesDemo() {
             type="button"
             onClick={() => setFilter(t)}
             className={`rounded-full px-2.5 py-1 font-mono text-[10.5px] ${
-              filter === t ? 'bg-amber-500/20 border border-amber-400/50 text-amber-300' : 'border border-line bg-surface text-muted'
+              filter === t ? 'bg-orange-500/20 border border-orange-400/50 text-orange-300' : 'border border-line bg-surface text-muted'
             }`}
           >
             {t}
@@ -88,7 +88,7 @@ export function RCVNotesDemo() {
           <div key={n.id} className="rounded-xl border border-line bg-surface-elevated p-3">
             <div className="flex items-center justify-between gap-2">
               <p className="text-xs font-bold text-ink">{n.title}</p>
-              <span className="font-mono text-[10px] text-emerald-400">{n.tag}</span>
+              <span className="font-mono text-[10px] text-rose-400">{n.tag}</span>
             </div>
             <p className="mt-1 text-[11.5px] text-muted">{n.body}</p>
           </div>

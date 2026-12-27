@@ -61,7 +61,7 @@ export function Navbar({ activeId, theme, onToggleTheme, swarmEnabled, onToggleS
           className="group flex items-center gap-2.5 focus-visible:outline-none"
           aria-label="Go to top — Rama Chandra Varma"
         >
-          <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-accent-emerald/40 bg-gradient-to-br from-emerald-500/20 to-amber-500/25 font-display text-sm font-extrabold text-ink shadow-glow transition-transform group-hover:scale-105">
+          <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-accent-emerald/40 bg-gradient-to-br from-rose-500/20 to-orange-500/25 font-display text-sm font-extrabold text-ink shadow-glow transition-transform group-hover:scale-105">
             {profile.initials}
           </span>
           <span className="hidden sm:flex flex-col leading-tight">
@@ -91,7 +91,7 @@ export function Navbar({ activeId, theme, onToggleTheme, swarmEnabled, onToggleS
                   <motion.span
                     layoutId="nav-active-pill"
                     transition={{ type: 'spring', stiffness: 420, damping: 34 }}
-                    className="absolute inset-0 -z-10 rounded-xl bg-gradient-to-r from-emerald-500/20 to-amber-500/20 border border-accent-emerald/40"
+                    className="absolute inset-0 -z-10 rounded-xl bg-gradient-to-r from-rose-500/20 to-orange-500/20 border border-accent-emerald/40"
                   />
                 ) : null}
                 {link.label}
@@ -110,7 +110,7 @@ export function Navbar({ activeId, theme, onToggleTheme, swarmEnabled, onToggleS
               title={swarmEnabled ? 'Pause roaming AI agent cursors' : 'Enable roaming AI agent cursors'}
               className={`hidden md:inline-flex items-center gap-1.5 rounded-xl border px-2.5 py-2 font-mono text-[10.5px] font-medium transition-colors ${
                 swarmEnabled
-                  ? 'border-emerald-400/45 bg-emerald-500/10 text-emerald-400'
+                  ? 'border-rose-400/45 bg-rose-500/10 text-rose-400'
                   : 'border-line bg-surface text-subtle hover:text-ink'
               }`}
             >
@@ -161,7 +161,7 @@ export function Navbar({ activeId, theme, onToggleTheme, swarmEnabled, onToggleS
                     onClick={(e) => handleLinkClick(e, link.id)}
                     className={`rounded-xl px-3.5 py-2.5 text-sm font-medium transition-colors ${
                       active
-                        ? 'bg-gradient-to-r from-emerald-500/20 to-amber-500/20 text-accent-emerald border border-accent-emerald/40'
+                        ? 'bg-gradient-to-r from-rose-500/20 to-orange-500/20 text-accent-emerald border border-accent-emerald/40'
                         : 'text-muted hover:bg-surface hover:text-ink'
                     }`}
                   >

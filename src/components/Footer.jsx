@@ -36,7 +36,7 @@ export function Footer({ onNavigate404 }) {
           {/* Brand summary */}
           <div className="md:col-span-5">
             <div className="flex items-center gap-2.5">
-              <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-accent-emerald/40 bg-gradient-to-br from-emerald-500/20 to-amber-500/25 font-display text-sm font-extrabold text-ink">
+              <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-accent-emerald/40 bg-gradient-to-br from-rose-500/20 to-orange-500/25 font-display text-sm font-extrabold text-ink">
                 {profile.initials}
               </span>
               <div>
@@ -62,7 +62,7 @@ export function Footer({ onNavigate404 }) {
                 <li key={link.id}>
                   <a
                     href={`#${link.id}`}
-                    className="text-muted hover:text-emerald-400 transition-colors"
+                    className="text-muted hover:text-rose-400 transition-colors"
                   >
                     {link.label}
                   </a>
@@ -82,7 +82,7 @@ export function Footer({ onNavigate404 }) {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="GitHub profile"
-                className="flex h-10 w-10 items-center justify-center rounded-xl border border-line bg-surface text-muted hover:border-emerald-400/60 hover:text-emerald-400 transition-colors"
+                className="flex h-10 w-10 items-center justify-center rounded-xl border border-line bg-surface text-muted hover:border-rose-400/60 hover:text-rose-400 transition-colors"
               >
                 <Github className="h-4 w-4" />
               </a>
@@ -91,14 +91,14 @@ export function Footer({ onNavigate404 }) {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="LinkedIn profile"
-                className="flex h-10 w-10 items-center justify-center rounded-xl border border-line bg-surface text-muted hover:border-emerald-400/60 hover:text-emerald-400 transition-colors"
+                className="flex h-10 w-10 items-center justify-center rounded-xl border border-line bg-surface text-muted hover:border-rose-400/60 hover:text-rose-400 transition-colors"
               >
                 <Linkedin className="h-4 w-4" />
               </a>
               <a
                 href={`mailto:${profile.contact.email}`}
                 aria-label="Email Rama Chandra Varma"
-                className="flex h-10 w-10 items-center justify-center rounded-xl border border-line bg-surface text-muted hover:border-emerald-400/60 hover:text-emerald-400 transition-colors"
+                className="flex h-10 w-10 items-center justify-center rounded-xl border border-line bg-surface text-muted hover:border-rose-400/60 hover:text-rose-400 transition-colors"
               >
                 <Mail className="h-4 w-4" />
               </a>
@@ -106,7 +106,7 @@ export function Footer({ onNavigate404 }) {
             <button
               type="button"
               onClick={onNavigate404}
-              className="mt-4 inline-flex items-center gap-1.5 font-mono text-[11px] text-subtle hover:text-emerald-400 transition-colors"
+              className="mt-4 inline-flex items-center gap-1.5 font-mono text-[11px] text-subtle hover:text-rose-400 transition-colors"
             >
               <Code2 className="h-3 w-3" />
               Preview custom 404 page
@@ -123,7 +123,7 @@ export function Footer({ onNavigate404 }) {
 
         <div className="mt-6 pt-4 border-t border-line flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-subtle">
           <p>© {year} {profile.fullName}</p>
-          <p className="font-mono uppercase tracking-widest text-[11px] text-emerald-400">
+          <p className="font-mono uppercase tracking-widest text-[11px] text-rose-400">
             INDIA · {istTime} IST
           </p>
           <button

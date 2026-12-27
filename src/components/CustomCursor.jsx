@@ -74,7 +74,7 @@ export function CustomCursor() {
           scale: pressed ? 1.3 : hovering ? 0.45 : 1,
         }}
         transition={{ duration: 0.12 }}
-        className="fixed -left-1 -top-1 h-2 w-2 rounded-full bg-gradient-to-tr from-emerald-400 to-amber-400 shadow-glow"
+        className="fixed -left-1 -top-1 h-2 w-2 rounded-full bg-gradient-to-tr from-rose-400 to-orange-400 shadow-glow"
       />
     </div>
   );

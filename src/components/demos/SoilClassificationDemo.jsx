@@ -59,19 +59,19 @@ export function SoilClassificationDemo() {
               step={s.step}
               value={s.val}
               onChange={(e) => s.set(Number(e.target.value))}
-              className="mt-1.5 w-full accent-emerald-400"
+              className="mt-1.5 w-full accent-rose-400"
             />
           </label>
         ))}
       </div>
 
-      <div className="rounded-2xl border border-emerald-400/35 bg-surface p-4 space-y-2.5">
+      <div className="rounded-2xl border border-rose-400/35 bg-surface p-4 space-y-2.5">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
             <p className="font-mono text-[10px] uppercase text-subtle">Predicted Soil Class</p>
-            <p className="font-display text-2xl font-bold text-emerald-400">{best.soil} Soil</p>
+            <p className="font-display text-2xl font-bold text-rose-400">{best.soil} Soil</p>
           </div>
-          <span className="rounded-full border border-amber-400/40 bg-amber-500/10 px-3 py-1 font-mono text-xs text-amber-300">
+          <span className="rounded-full border border-orange-400/40 bg-orange-500/10 px-3 py-1 font-mono text-xs text-orange-300">
             {best.prob.toFixed(1)}% match
           </span>
         </div>
@@ -86,7 +86,7 @@ export function SoilClassificationDemo() {
               <div className="h-1.5 rounded-full bg-surface-elevated overflow-hidden">
                 <div
                   style={{ width: `${row.prob.toFixed(1)}%` }}
-                  className="h-full rounded-full bg-gradient-to-r from-emerald-400 to-amber-400 transition-all duration-300"
+                  className="h-full rounded-full bg-gradient-to-r from-rose-400 to-orange-400 transition-all duration-300"
                 />
               </div>
             </div>

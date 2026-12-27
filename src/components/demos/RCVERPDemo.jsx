@@ -23,9 +23,9 @@ export function RCVERPDemo() {
 
   return (
     <div className="space-y-3">
-      <div className="flex items-center justify-between rounded-xl border border-emerald-400/35 bg-surface px-4 py-2.5 text-xs">
+      <div className="flex items-center justify-between rounded-xl border border-rose-400/35 bg-surface px-4 py-2.5 text-xs">
         <span className="font-mono text-subtle">Cumulative Demo Sales</span>
-        <strong className="font-display text-lg text-emerald-400">₹{revenue.toLocaleString('en-IN')}</strong>
+        <strong className="font-display text-lg text-rose-400">₹{revenue.toLocaleString('en-IN')}</strong>
       </div>
 
       <div className="space-y-2">
@@ -34,7 +34,7 @@ export function RCVERPDemo() {
             <div>
               <p className="font-bold text-ink">{it.name} <span className="font-mono text-[10px] text-subtle">({it.sku})</span></p>
               <p className="font-mono text-[10.5px] text-muted">
-                Stock: <strong className={it.stock <= 3 ? 'text-amber-400' : 'text-emerald-300'}>{it.stock}</strong>
+                Stock: <strong className={it.stock <= 3 ? 'text-orange-400' : 'text-rose-300'}>{it.stock}</strong>
                 {it.stock <= 3 ? ' · LOW STOCK' : ''} · ₹{it.price}
               </p>
             </div>

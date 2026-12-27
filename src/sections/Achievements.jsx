@@ -28,7 +28,7 @@ export function Achievements() {
             <Reveal key={item.id} delay={idx * 0.06} className="h-full">
               <article className="glass-card flex h-full flex-col rounded-3xl p-6 hover:-translate-y-1">
                 <div className="flex items-center justify-between gap-2 mb-4">
-                  <span className="inline-flex h-10 w-10 items-center justify-center rounded-2xl bg-gradient-to-br from-emerald-500/20 to-amber-500/25 border border-accent-emerald/35 text-accent-emerald">
+                  <span className="inline-flex h-10 w-10 items-center justify-center rounded-2xl bg-gradient-to-br from-rose-500/20 to-orange-500/25 border border-accent-emerald/35 text-accent-emerald">
                     <Award className="h-5 w-5" />
                   </span>
                   <span className="rounded-full border border-emerald-400/35 bg-emerald-500/10 px-2.5 py-0.5 font-mono text-[10px] font-medium text-emerald-400 inline-flex items-center gap-1">
